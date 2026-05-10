@@ -1,0 +1,25 @@
+@font-face {
+  font-family: "car_font";
+  src: url(../styles/fonts/dolphins.ttf);
+}
+
+@font-face {
+  font-family: "Exo";
+  src: url(../styles/fonts/Exo_2/Exo2-VariableFont_wght.ttf);
+}
+
+:root{
+  --main-color: rgb(0, 255, 238);
+  --main-black: rgba(0, 0, 0, 0.777);
+  --pink: rgb(255, 0, 242);
+  --header-black: rgba(12, 12, 12, 0.566);
+}
+
+
+body {
+  margin: 0;
+  background: var(--main-black);
+  
+}
+
+

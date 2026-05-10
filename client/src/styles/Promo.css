@@ -1,0 +1,31 @@
+.promo{
+    width: 100%;
+    overflow: hidden;
+}
+
+.neon_auto{
+    width: 100%;
+    filter: blur(10px);
+    display: block;
+    z-index: -1;
+}
+
+.promo_slogan{
+    position: absolute;
+    color: var(--main-color);
+    text-shadow: 2px 3px 1px var(--pink);
+    font-weight: 700;
+    font-family: 'Exo';
+    font-size: 7rem;
+    top: 20%;
+    left: 3%;
+    translate: (-50%, -50%);
+}
+
+.promo_slogan span{
+    color: var(--pink);
+    font-weight: lighter;
+    font-size: 8rem;
+    text-shadow: 2px 3px 1px var(--main-color);
+    font-family: 'car_font';
+}
