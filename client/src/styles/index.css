@@ -18,7 +18,8 @@
 
 body {
   margin: 0;
-  background: var(--main-black);
+  /* background: var(--main-black); */
+  background-image: url(/images/metal_wall.jpg);
   
 }
 

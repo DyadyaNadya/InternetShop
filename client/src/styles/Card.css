@@ -1,0 +1,16 @@
+.car-card{
+    background: white;
+    height: 400px;
+    width: 400px;
+    display: flex;
+    flex-direction: column;
+}
+
+.description{
+    color: var(--main-color);
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    margin: 2rem;
+}
