@@ -14,6 +14,7 @@
     height: 150px;
     margin: 0;
     padding: 0;
+    box-shadow: 2px 2px 15px var(--main-color);
 }
 
 .nav-menu li{
@@ -37,7 +38,6 @@
 }
 
 .nav-menu li button:hover{
-    box-shadow:
-    2px 5px 3px var(--pink),
-    2px 1px 4px var(--pink);
+    box-shadow: 2px 2px 15px var(--pink);
+    text-shadow: 1px 1px 8px var(--main-color);
 }

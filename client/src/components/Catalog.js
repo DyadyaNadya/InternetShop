@@ -9,6 +9,11 @@ export default function Catalog(){
             <h1>Наш каталог автомобилей</h1>
             <div className="catalog">
                 <Card img={bmwz4}/>
+                <Card img={bmwz4}/>
+                <Card img={bmwz4}/>
+                <Card img={bmwz4}/>
+                <Card img={bmwz4}/>
+                <Card img={bmwz4}/>
             </div> 
         </div>
     )
