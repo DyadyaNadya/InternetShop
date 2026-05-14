@@ -1,9 +1,16 @@
 .car-card{
-    background: white;
-    height: 400px;
-    width: 400px;
+    background: linear-gradient(60deg, black, rgba(236, 36, 210, 0.616), rgb(0, 217, 255));
+    height: 500px;
+    width: 450px;
     display: flex;
     flex-direction: column;
+}
+
+.card-img{
+    /* background: black; */
+    background: url(./images/garage.jpg);
+    background-size: cover;
+    background-position: center;
 }
 
 .description{
@@ -12,5 +19,9 @@
     align-items: center;
     display: flex;
     flex-direction: column;
-    margin: 2rem;
+    margin: 0 1rem;
+}
+
+.description h2{
+    margin: 0.5rem;
 }

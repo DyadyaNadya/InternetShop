@@ -5,7 +5,7 @@ export default function Promo(){
     return(
         <>
             <div className='promo'>
-                <img src={neon_auto} className='neon_auto'/>
+                <img src={neon_auto}  alt ="" className='neon_auto'/>
                 <div className='promo_slogan'>Только по-настоящему <span>HEAT</span>овые автомобили</div>
             </div>
         </>
