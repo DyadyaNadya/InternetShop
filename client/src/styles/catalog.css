@@ -14,7 +14,7 @@
 
 .catalog{
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(400px, auto));
+    grid-template-columns: repeat(auto-fit, minmax(450px, auto));
     margin: 2rem 0;
     gap: 30px;
     
