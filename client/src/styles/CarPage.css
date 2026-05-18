@@ -1,0 +1,43 @@
+.car-section{
+    width: 100%;
+    display: flex;
+    margin: 5rem 0;
+    align-items: center;
+    flex-direction: column;
+}
+
+.car-img{
+    width: 710px;
+    margin: 5rem 1rem 5rem ;
+    border: 1px solid var(--pink);
+    border-radius: 5px;
+}
+
+.car-showcase{
+    display: flex;
+    align-items: center;
+    width: 90%;
+}
+
+.description{
+    font-family: 'Exo';
+    font-size: 1.7rem;
+    border: 1px solid var(--pink);
+    border-radius: 5px;
+    height: 400px;
+    padding: 0 2rem;
+    
+}
+
+.description h1{
+    margin-bottom: 1rem;
+}
+
+.car-specs{
+    color: var(--pink);
+    border: 1px solid var(--pink);
+    border-radius: 5px;
+    width: 86%;
+    padding: 1rem;
+    font-size: 1.3rem;
+}

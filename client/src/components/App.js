@@ -3,15 +3,24 @@ import Catalog from './Catalog.js';
 import Header from './Header.js';
 import Navigation from './Navigation.js';
 import Promo from './Promo.js';
+import CarPage from './CarPage.js';
+import {BrowserRouter, Routes, Route} from 'react-router-dom'
 
 
 export default function App() {
   return (
     <>
+      <BrowserRouter>
       <Header />
       <Promo />
       <Navigation />
-      <Catalog />
+
+        <Routes>
+          <Route path='/' element={<Catalog />} />
+          <Route path="/car/:id" element={<CarPage />} />
+
+        </Routes>
+      </BrowserRouter>
       
     </>
   )

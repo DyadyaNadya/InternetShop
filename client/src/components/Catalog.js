@@ -23,6 +23,7 @@ export default function Catalog(){
                 {filteredCars.map(car => (
                     <Card 
                         key={car.id}
+                        id={car.id}
                         title = {car.title}
                         description= {car.description}
                         img={car.img}
