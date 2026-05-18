@@ -1,0 +1,10 @@
+.search-bar{
+    background: none;
+    border-radius: 2px;
+    padding: 1rem;
+    font-size: 1rem;
+    font-family: 'Exo';
+    color: var(--pink);
+    border-color: var(--pink);
+}
+

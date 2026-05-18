@@ -15,6 +15,7 @@
     background: url(./images/garage.jpg);
     background-size: cover;
     background-position: center;
+    height: 45%;
 }
 
 .description{
@@ -46,4 +47,10 @@
     border: none;
     box-shadow: 1px 1px 5px 1px var(--pink); 
     cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-section button:hover{
+    background: var(--pink);
+    box-shadow: 1px 1px 5px 1px var(--main-color); 
 }

@@ -13,10 +13,11 @@
 }
 
 .catalog{
+    /* width: 95%; */
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(450px, auto));
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
     margin: 2rem 0;
-    gap: 30px;
+    gap: 2rem;
     
 }
 
