@@ -1,5 +1,6 @@
 import { useParams } from "react-router-dom";
 import { cars } from "./car_data";
+import engine from '../styles/images/engine.png'
 import '../styles/CarPage.css'
 
 
@@ -16,7 +17,13 @@ export default function CarPage(){
                     {car.description}
                 </div>
             </div>
-            <div className="car-specs">khdggesjghhhhhhhhhhhhhhhhhhhhhhhrgsdgsd</div>
+            <div className="car-specs">
+                <div className="technic-section">
+                    <img src={engine} alt="engine" className="engine-pic"></img>
+                    <p>2.0 - 3.0л</p>
+                    <p></p>
+                </div>
+            </div>
         </div>
     )
 }

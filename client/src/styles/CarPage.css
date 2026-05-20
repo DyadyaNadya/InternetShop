@@ -40,4 +40,21 @@
     width: 86%;
     padding: 1rem;
     font-size: 1.3rem;
+    display: flex;
+    justify-content: space-between;
+    font-family: 'Exo';
+}
+
+.technic-section{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.technic-section p{
+    margin: 0.5rem 0;
+}
+
+.engine-pic{
+    width: 120px;
 }
