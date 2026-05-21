@@ -6,7 +6,7 @@ export default function Navigation(){
     return(
             <div className="nav-menu_wrapper">
                 <ul className="nav-menu">
-                    <li><button><Link to={'/'}><span>Каталог моделей</span></Link></button></li>
+                    <li><Link to={'/'}><button><span>Каталог моделей</span></button></Link></li>
                     <li><button><span>Расчитать кредит</span></button></li>
                     <li><button><span>Сервисные центры</span></button></li>
                     <li><button><span>Льготные предложения</span></button></li>

@@ -18,6 +18,9 @@ export default function CarPage(){
                 <div className="car-description">
                     <h1>{car.title}</h1>
                     {car.description}
+                    <button className="buy-btn">
+                        Купить автомобиль
+                    </button>
                 </div>
             </div>
             <div className="car-specs">

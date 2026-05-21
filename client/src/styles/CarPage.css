@@ -16,7 +16,7 @@
 
 .car-showcase{
     display: flex;
-    align-items: center;
+    align-items: stretch;
     width: 90%;
     
 }
@@ -26,11 +26,13 @@
     font-size: 1.7rem;
     border: 1px solid var(--pink);
     border-radius: 5px;
-    height: 400px;
+    /* height: 400px; */
+    margin: 5rem 0;
     padding: 0 2rem;
     color: var(--main-color);
     box-shadow: 2px 2px 15px var(--main-color);
-
+    display: flex;
+    flex-direction: column;
     
 }
 
@@ -70,3 +72,60 @@
     width: 120px;
 } */
 
+.buy-btn{
+    margin-top: 2rem;
+
+    padding: 1rem 2rem;
+
+    border: 1px solid var(--pink);
+    border-radius: 8px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,0,170,0.15),
+            rgba(0,255,255,0.15)
+        );
+
+    color: var(--main-color);
+
+    font-size: 1.4rem;
+    font-family: 'Exo';
+
+    cursor: pointer;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        background 0.3s ease;
+
+    box-shadow:
+        0 0 10px var(--main-color);
+
+    backdrop-filter: blur(8px);
+}
+
+/* hover */
+
+.buy-btn:hover{
+    transform: translateY(-4px);
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,0,170,0.35),
+            rgba(0,255,255,0.35)
+        );
+
+    box-shadow:
+        0 0 20px rgba(0,255,255,0.4),
+        0 0 35px rgba(255,0,170,0.35);
+
+    color: white;
+}
+
+/* active */
+
+.buy-btn:active{
+    transform: scale(0.97);
+}
