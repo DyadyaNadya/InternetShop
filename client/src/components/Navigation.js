@@ -6,12 +6,39 @@ export default function Navigation(){
     return(
             <div className="nav-menu_wrapper">
                 <ul className="nav-menu">
-                    <li><Link to={'/'}><button><span>Каталог моделей</span></button></Link></li>
-                    <li><button><span>Расчитать кредит</span></button></li>
-                    <li><button><span>Сервисные центры</span></button></li>
-                    <li><button><span>Льготные предложения</span></button></li>
-                    <li><button><span>Поддержка</span></button></li>
-                </ul>
+
+                <li>
+                    <Link to="/" className="nav-link">
+                        <span>Каталог моделей</span>
+                    </Link>
+                </li>
+
+                <li>
+                    <Link to="/" className="nav-link">
+                        <span>Рассчитать кредит</span>
+                    </Link>
+                </li>
+
+                <li>
+                    <Link to="/" className="nav-link">
+                        <span>Сервисные центры</span>
+                    </Link>
+                </li>
+
+                <li>
+                    <Link to="/" className="nav-link">
+                        <span>Заглушка</span>
+                    </Link>
+                </li>
+
+                <li>
+                    <Link to="/" className="nav-link">
+                        <span>Поддержка</span>
+                    </Link>
+                </li>
+
+            </ul>
+
             </div>
         
     )

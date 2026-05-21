@@ -51,7 +51,6 @@
 
 .nav-menu_wrapper{
     width: 100%;
-    position: sticky;
     top: 0;
     z-index: 100;
 
@@ -110,27 +109,26 @@
         );
 }
 
-.nav-menu li button{
+.nav-link{
     position: relative;
 
     width: 100%;
     height: 100%;
 
-    border: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 
-    background: transparent;
+    text-decoration: none;
 
     overflow: hidden;
-
-    cursor: pointer;
 
     font-size: 2rem;
     font-family: 'Exo';
 
     color: var(--pink);
 
-    text-shadow:
-        0 0 5px rgba(255,0,170,0.5);
+    background: transparent;
 
     transition:
         transform 0.3s ease,
@@ -141,7 +139,7 @@
 
 /* градиентный hover-слой */
 
-.nav-menu li button::before{
+.nav-link::before{
     content: "";
 
     position: absolute;
@@ -165,7 +163,7 @@
 /* неоновый блик */
 
 
-.nav-menu li button::after{
+.nav-link::after{
     content: "";
 
     position: absolute;
@@ -191,7 +189,7 @@
     opacity: 0;
 }
 
-.nav-menu li button span{
+.nav-link span{
     position: relative;
     z-index: 2;
 
@@ -202,7 +200,7 @@
 
 /* hover */
 
-.nav-menu li button:hover{
+.nav-link:hover{
     transform: translateY(-3px);
 
     color: white;
@@ -216,21 +214,21 @@
         0 0 25px rgba(255,0,170,0.2);
 }
 
-.nav-menu li button:hover::before{
+.nav-link:hover::before{
     opacity: 1;
 }
 
-.nav-menu li button:hover::after{
+.nav-link:hover::after{
     left: 120%;
     opacity: 1;
 }
 
-.nav-menu li button:hover span{
+.nav-link:hover span{
     color: white;
 }
 
 /* нажатие */
 
-.nav-menu li button:active{
+.nav-link:active{
     transform: scale(0.98);
 }

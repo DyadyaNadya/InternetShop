@@ -1,7 +1,7 @@
 .catalog-wrapper{
     display: flex;
     flex-direction: column;
-    margin: 5rem 3rem;
+    margin: 1rem 3rem;
     font-family: 'Exo';
 
 }
@@ -9,7 +9,10 @@
 .catalog-wrapper h1{
     font-size: 5rem;
     color: var(--pink);
-    text-shadow: 1px 3px 4px var(--main-color);
+    text-shadow:
+        0 0 8px rgba(255,0,170,0.8),
+        0 0 18px rgba(255,0,170,0.4);
+    /* text-shadow: 1px 3px 4px var(--main-color); */
 }
 
 .catalog{

@@ -5,6 +5,10 @@
     font-size: 1rem;
     font-family: 'Exo';
     color: var(--pink);
-    border-color: var(--pink);
+    border: 1px solid var(--pink);
+    box-shadow: 
+    0 0 8px rgba(255,0,170,0.8),
+    0 0 18px rgba(255,0,170,0.4);
+    
 }
 
