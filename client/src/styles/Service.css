@@ -1,0 +1,140 @@
+.service-section{
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 4rem 0;
+}
+
+.service-title{
+    font-size: 3rem;
+
+    font-family: 'Exo';
+
+    color: var(--main-color);
+
+    text-shadow:
+        0 0 15px rgba(0,255,255,0.5);
+
+    margin-bottom: 4rem;
+}
+
+.service-container{
+    width: 90%;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(320px, 1fr));
+
+    gap: 2rem;
+}
+
+.service-card{
+    padding: 2rem;
+
+    border-radius: 20px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(15,15,20,0.98),
+            rgba(28,28,40,0.96)
+        );
+
+    border: 1px solid rgba(255,0,170,0.25);
+
+    box-shadow:
+        0 0 15px rgba(255,0,170,0.15),
+        0 0 35px rgba(0,255,255,0.08);
+
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+.service-card:hover{
+    transform:
+        translateY(-8px);
+
+    box-shadow:
+        0 0 20px rgba(255,0,170,0.25),
+        0 0 45px rgba(0,255,255,0.18);
+}
+
+.service-card h2{
+    color: var(--pink);
+
+    font-family: 'Exo';
+    text-shadow:
+        0 0 8px rgba(255,0,170,0.8),
+        0 0 18px rgba(255,0,170,0.4);
+
+    font-size: 2rem;
+
+    margin-bottom: 1.5rem;
+}
+
+.service-info p{
+    color: rgba(255,255,255,0.85);
+
+    font-family: 'Exo';
+
+    margin: 1rem 0;
+
+    line-height: 1.5;
+}
+
+.service-info span{
+    display: block;
+
+    color: var(--main-color);
+
+    margin-bottom: 0.3rem;
+}
+
+.service-btn{
+    width: 100%;
+
+    margin-top: 2rem;
+
+    padding: 1rem;
+
+    border: 1px solid rgba(255,0,170,0.3);
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,0,170,0.12),
+            rgba(0,255,255,0.12)
+        );
+
+    color: white;
+
+    font-size: 1.1rem;
+
+    font-family: 'Exo';
+
+    cursor: pointer;
+
+    transition:
+        0.3s ease;
+
+    box-shadow:
+        0 0 10px rgba(0,255,255,0.15);
+}
+
+.service-btn:hover{
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,0,170,0.25),
+            rgba(0,255,255,0.25)
+        );
+
+    box-shadow:
+        0 0 20px rgba(255,0,170,0.25),
+        0 0 35px rgba(0,255,255,0.2);
+}

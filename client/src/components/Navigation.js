@@ -20,7 +20,7 @@ export default function Navigation(){
                 </li>
 
                 <li>
-                    <Link to="/" className="nav-link">
+                    <Link to="/service" className="nav-link">
                         <span>Сервисные центры</span>
                     </Link>
                 </li>

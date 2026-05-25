@@ -136,7 +136,7 @@
         0 0 10px rgba(0,255,255,0.4),
         0 0 20px rgba(255,0,170,0.3);
 
-    animation: sloganAppear 1.2s ease;
+    animation: Appear 1.2s ease;
 }
 
 /* HEAT */
@@ -241,7 +241,7 @@
     }
 }
 
-@keyframes sloganAppear{
+@keyframes Appear{
     from{
         opacity: 0;
         transform: translateY(-40%) translateX(-40px);

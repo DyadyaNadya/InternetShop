@@ -4,6 +4,7 @@ import Header from './Header.js';
 import Navigation from './Navigation.js';
 import Promo from './Promo.js';
 import CarPage from './CarPage.js';
+import Service from './Service.js'
 import {BrowserRouter, Routes, Route} from 'react-router-dom'
 
 
@@ -18,6 +19,7 @@ export default function App() {
         <Routes>
           <Route path='/' element={<Catalog />} />
           <Route path="/car/:id" element={<CarPage />} />
+          <Route path="/service" element={<Service />} />
 
         </Routes>
       </BrowserRouter>
