@@ -6,6 +6,7 @@ import Promo from './Promo.js';
 import CarPage from './CarPage.js';
 import Service from './Service.js'
 import {BrowserRouter, Routes, Route} from 'react-router-dom'
+import Favorites from './Favorites.js';
 
 
 export default function App() {
@@ -20,6 +21,8 @@ export default function App() {
           <Route path='/' element={<Catalog />} />
           <Route path="/car/:id" element={<CarPage />} />
           <Route path="/service" element={<Service />} />
+          <Route path="/favorites" element={<Favorites />} />
+
 
         </Routes>
       </BrowserRouter>

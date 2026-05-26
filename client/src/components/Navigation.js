@@ -27,7 +27,7 @@ export default function Navigation(){
 
                 <li>
                     <Link to="/" className="nav-link">
-                        <span>Заглушка</span>
+                        <span>Запчасти</span>
                     </Link>
                 </li>
 

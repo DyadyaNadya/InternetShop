@@ -13,8 +13,9 @@ export default function Promo(){
             />
 
             <div className='promo_slogan'>    
-                Только по-настоящему<br />
-                <span>HEAT</span>овые автомобили<br />
+                Любой автомобиль<br />
+                на нашей витрине - это<br />
+                <span>HEAT</span>
 
             </div>
 

@@ -138,7 +138,10 @@ header{
 }
 
 /* BUTTON */
-
+.button_section{
+    display: flex;
+    gap: 1rem;
+}
 .cart_button{
     position: relative;
 
