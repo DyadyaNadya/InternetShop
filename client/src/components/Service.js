@@ -44,7 +44,7 @@ export default function Service() {
         <section className="service-section">
 
             <h1 className="service-title">
-                Сервисные центры
+                Салоны
             </h1>
 
             <div className="service-container">
@@ -72,7 +72,7 @@ export default function Service() {
                         </div>
 
                         <button className="service-btn">
-                            Забронировать сервис
+                            Записаться на встречу
                         </button>
 
                     </div>
