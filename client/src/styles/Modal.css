@@ -1,7 +1,227 @@
-.modal_window{
-    
+/* затемнение страницы */
+
+.modal-overlay{
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: rgba(0,0,0,0.75);
+
+    backdrop-filter: blur(8px);
+
+    z-index: 1000;
 }
 
-.modal_header{
+/* окно */
 
+.modal_window{
+    position: relative;
+
+    width: 420px;
+    max-height: 80vh;
+
+    overflow-y: auto;
+
+    border-radius: 20px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(15,15,20,0.98),
+            rgba(28,28,40,0.96)
+        );
+
+    border: 1px solid rgba(255,0,170,0.3);
+
+    box-shadow:
+        0 0 25px rgba(255,0,170,0.25),
+        0 0 50px rgba(0,255,255,0.15);
+
+    animation: modalAppear .3s ease;
+
+    color: white;
+}
+
+/* неоновая рамка */
+
+.modal_window::before{
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    border-radius: 20px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,0,170,0.15),
+            rgba(0,255,255,0.1),
+            rgba(255,0,170,0.15)
+        );
+
+    opacity: .8;
+
+    pointer-events: none;
+}
+
+/* header */
+
+.modal_header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 1.5rem;
+
+    border-bottom: 1px solid rgba(255,0,170,0.25);
+}
+
+.modal_header h2{
+    margin: 0;
+
+    font-family: 'Exo';
+
+    color: var(--main-color);
+
+    text-shadow:
+        0 0 10px rgba(0,255,255,0.5);
+}
+
+/* крестик */
+
+.modal_close{
+    width: 40px;
+    height: 40px;
+
+    border: none;
+    border-radius: 50%;
+
+    cursor: pointer;
+
+    background: rgba(255,255,255,0.05);
+
+    color: var(--pink);
+
+    font-size: 1.5rem;
+
+    transition: .3s;
+}
+
+.modal_close:hover{
+    background: rgba(255,0,170,0.15);
+
+    box-shadow:
+        0 0 15px rgba(255,0,170,0.3);
+
+    transform: rotate(90deg);
+}
+
+/* контент */
+
+.modal_content{
+    padding: 1.5rem;
+}
+
+/* карточка избранного */
+
+.favorite-item{
+    display: flex;
+    align-items: center;
+
+    gap: 1rem;
+
+    margin-bottom: 1rem;
+    padding: 1rem;
+
+    border-radius: 12px;
+
+    background: rgba(255,255,255,0.04);
+
+    border: 1px solid rgba(255,255,255,0.05);
+
+    transition: .3s;
+}
+
+.favorite-item:hover{
+    transform: translateY(-2px);
+
+    border-color: rgba(0,255,255,0.25);
+
+    box-shadow:
+        0 0 15px rgba(0,255,255,0.15);
+}
+
+.favorite-item img{
+    width: 100px;
+    height: 70px;
+
+    object-fit: cover;
+
+    border-radius: 8px;
+}
+
+.favorite-info{
+    flex: 1;
+}
+
+.favorite-info h3{
+    margin: 0 0 .3rem 0;
+
+    color: var(--main-color);
+
+    font-family: 'Exo';
+}
+
+.favorite-info p{
+    margin: 0;
+
+    color: rgba(255,255,255,0.7);
+}
+
+/* кнопка удаления */
+
+.remove-btn{
+    border: none;
+
+    padding: .6rem 1rem;
+
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,0,170,0.15),
+            rgba(255,0,170,0.25)
+        );
+
+    color: white;
+
+    transition: .3s;
+}
+
+.remove-btn:hover{
+    box-shadow:
+        0 0 15px rgba(255,0,170,0.35);
+
+    transform: scale(1.05);
+}
+
+/* анимация */
+
+@keyframes modalAppear{
+    from{
+        opacity: 0;
+        transform: translateY(-30px) scale(.9);
+    }
+
+    to{
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
 }

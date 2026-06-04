@@ -1,11 +1,34 @@
+import { cars } from "./car_data"
+import '../styles/Modal.css'
+
 export default function Modal(){
     return(
-        <div className="modal_window">
-            <h2 className="modal_header"></h2>
-            <ul className="">
-                <li className=""></li>
-            </ul>
+        <div className="modal-overlay">
+    <div className="modal_window">
+
+        <div className="modal_header">
+            <h2>Favorites</h2>
+            <button className="modal_close">×</button>
         </div>
+
+        <div className="modal_content">
+
+            <div className="favorite-item">
+
+                <div className="favorite-info">
+                    <h3>Nissan GT-R R34</h3>
+                    <p>$180 000</p>
+                </div>
+
+                <button className="remove-btn">
+                    Remove
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+</div>
        
     )
 }

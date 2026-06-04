@@ -7,6 +7,7 @@ import CarPage from './CarPage.js';
 import Service from './Service.js'
 import {BrowserRouter, Routes, Route} from 'react-router-dom'
 import Favorites from './Favorites.js';
+import Modal from './Modal.js';
 
 
 export default function App() {
