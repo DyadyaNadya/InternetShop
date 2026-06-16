@@ -1,16 +1,18 @@
 import { cars } from "./car_data"
 import '../styles/Modal.css'
+import { useState } from "react"
 
-export default function Modal(){
-    return(
-        <div className="modal-overlay">
+export default function Modal({Open, Close}){
+    
+    return (
+    Open ? (
+        <div className="modal-overlay" onClick={Close}>
     <div className="modal_window">
 
         <div className="modal_header">
-            <h2>Favorites</h2>
-            <button className="modal_close">×</button>
+            <h2>Избранное</h2>
+            <button className="modal_close" onClick={Close}>×</button>
         </div>
-
         <div className="modal_content">
 
             <div className="favorite-item">
@@ -30,5 +32,6 @@ export default function Modal(){
     </div>
 </div>
        
-    )
+    ) : null
+)
 }
