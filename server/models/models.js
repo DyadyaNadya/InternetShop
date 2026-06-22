@@ -13,14 +13,9 @@ const Users = sequelize.define( 'users', {
 const Cars = sequelize.define('cars', {
     id: {type: DataTypes.INTEGER, primaryKey: true, autoIncrement: true},
     name: {type: DataTypes.STRING, allowNull: false},
-    description: {type: DataTypes.INTEGER, allowNull: false},
+    description: {type: DataTypes.TEXT, allowNull: false},
     image: {type: DataTypes.TEXT}
 }) 
-
-const Favorites = sequelize.define('favorites', {
-    id: {type: DataTypes.INTEGER, primaryKey: true, autoIncrement: true},
-
-})
 
 const FavoriteCars = sequelize.define('favorite_cars', {
     id: {type: DataTypes.INTEGER, primaryKey: true, autoIncrement: true},
@@ -29,10 +24,10 @@ const FavoriteCars = sequelize.define('favorite_cars', {
 
 const CarInfo = sequelize.define('car_info', {
     id: {type: DataTypes.INTEGER, primaryKey: true, autoIncrement: true},
-    engine_power: {type: DataTypes.INTEGER, },
-    transmission: {type: DataTypes.INTEGER, },
+    engine_power: {type: DataTypes.TEXT, },
+    transmission: {type: DataTypes.TEXT, },
     max_speed: {type: DataTypes.INTEGER, },
-    acceleration: {type: DataTypes.INTEGER, },
+    acceleration: {type: DataTypes.FLOAT, },
     price: {type: DataTypes.INTEGER, },
     tax: {type: DataTypes.INTEGER, },
 
@@ -47,5 +42,22 @@ const Centers = sequelize.define('centers', {
 })
 
 
-Users.hasOne(Favorites)
-Favorites.belongsTo(Users)
+
+Cars.hasOne(CarInfo)
+CarInfo.belongsTo(Cars)
+
+Users.belongsToMany(Cars, {
+    through: FavoriteCars
+})
+
+Cars.belongsToMany(Users, {
+    through: FavoriteCars
+})
+
+module.exports = {
+    Users,
+    Cars,
+    CarInfo, 
+    Centers,
+    FavoriteCars
+}
