@@ -54,6 +54,7 @@ Cars.belongsToMany(Users, {
     through: FavoriteCars
 })
 
+
 module.exports = {
     Users,
     Cars,
