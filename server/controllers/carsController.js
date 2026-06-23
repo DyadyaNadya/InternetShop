@@ -53,3 +53,5 @@ class CarsController{
     }
 
 }
+
+module.exports = new CarsController()
