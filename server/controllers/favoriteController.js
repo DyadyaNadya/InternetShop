@@ -1,0 +1,91 @@
+const { FavoriteCars, Cars } = require('./models/models')
+
+class FavoriteController {
+
+    async addToFavorites(req, res) {
+        try {
+
+            const { userId, carId } = req.body
+
+            const favorite = await FavoriteCars.create({
+                userId,
+                carId
+            })
+
+            return res.json(favorite)
+
+        } catch (e) {
+
+            console.log(e.message)
+
+            return res.status(500).json({
+                message: 'Ошибка добавления в избранное'
+            })
+        }
+    }
+
+    async getFavorites(req, res) {
+
+        try {
+
+            const { userId } = req.params
+
+            const favorites = await FavoriteCars.findAll({
+                where: {
+                    userId
+                },
+                include: [
+                    {
+                        model: Cars
+                    }
+                ]
+            })
+
+            return res.json(favorites)
+
+        } catch (e) {
+
+            console.log(e.message)
+
+            return res.status(500).json({
+                message: 'Ошибка получения избранного'
+            })
+        }
+    }
+
+    async removeFromFavorites(req, res) {
+
+        try {
+
+            const { userId, carId } = req.params
+
+            const deleted = await FavoriteCars.destroy({
+                where: {
+                    userId,
+                    carId
+                }
+            })
+
+            if (!deleted) {
+                return res.status(404).json({
+                    message: 'Запись не найдена'
+                })
+            }
+
+            return res.json({
+                message: 'Удалено из избранного'
+            })
+
+        } catch (e) {
+
+            console.log(e.message)
+
+            return res.status(500).json({
+                message: 'Ошибка удаления'
+            })
+        }
+    }
+
+}
+
+module.exports = new FavoriteController()
