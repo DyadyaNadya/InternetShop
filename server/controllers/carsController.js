@@ -1,5 +1,5 @@
 const { where } = require('sequelize')
-const {Cars} = require('./models/models.js')
+const {Cars} = require('../models/models.js')
 
 
 class CarsController{

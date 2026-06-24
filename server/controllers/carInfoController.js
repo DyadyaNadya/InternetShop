@@ -1,4 +1,4 @@
-const { CarInfo } = require('./models/models')
+const { CarInfo } = require('../models/models')
 
 class CarInfoController {
 

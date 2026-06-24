@@ -1,4 +1,4 @@
-const { FavoriteCars, Cars } = require('./models/models')
+const { FavoriteCars, Cars } = require('../models/models')
 
 class FavoriteController {
 

@@ -1,4 +1,4 @@
-const { Centers } = require('./models/models')
+const { Centers } = require('../models/models')
 
 class CentersController {
 
