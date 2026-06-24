@@ -1,5 +1,7 @@
 const { where } = require('sequelize')
 const {Cars} = require('../models/models.js')
+const uuid = require('uuid')
+const path = require('path')
 
 
 class CarsController{
@@ -26,13 +28,17 @@ class CarsController{
 
     async createCar(req,res,next){
         try{
-            const {name, description, image} = req.body
-            const car =  await Cars.create({name, description, image})
+            const {name, description} = req.body
+            const {image} = req.files
+            let fileName = uuid.v4() + ".jpg"
+            image.mv(path.resolve(__dirname, '..', 'static', fileName))
+            const car =  await Cars.create({name, description, image: fileName})
             return res.json(car)
         } catch (e) {
             console.log(e.message)
         }
     }
+
     async deleteCar(req,res,next){
         try{
             const id = req.params.id
@@ -50,6 +56,7 @@ class CarsController{
         catch (e){
             res.json({message: 'Не получилось удалить, ошибка'})
         }
+        
     }
 
 }
