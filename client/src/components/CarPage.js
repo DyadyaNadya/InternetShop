@@ -1,5 +1,6 @@
 import { useParams } from "react-router-dom";
-import { cars } from "./car_data";
+import { cars_data } from "./car_data";
+import {cars} from "./Catalog"
 import engine from '../styles/images/engine.png'
 import transmission from '../styles/images/transmission.png'
 import speedometer from '../styles/images/speedometer.png'
@@ -9,14 +10,14 @@ import '../styles/CarPage.css'
 
 export default function CarPage(){
     const { id } = useParams()
-    const car = cars.find(car => car.id === Number(id))
+    const car = cars_data.find(car => car.id === Number(id))
 
     return(
         <div className="car-section">
             <div className="car-showcase">
-                <img src={car.img} alt={car.title} className="car-img"/>
+                <img src={car.image} alt={car.name} className="car-img"/>
                 <div className="car-description">
-                    <h1>{car.title}</h1>
+                    <h1>{car.name}</h1>
                     {car.description}
                     <button className="buy-btn">
                         Купить автомобиль

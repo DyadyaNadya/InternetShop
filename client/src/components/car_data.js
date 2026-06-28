@@ -4,7 +4,7 @@ import skyline from '../styles/images/cars/nissan-Photoroom.png'
 import toyota from '../styles/images/cars/toyota.png'
 import bmw_m5 from '../styles/images/cars/bmw_f5.png'
 
-const cars = [
+const cars_data = [
     {
         "id": 1,
         "title": "BMW Z4",
@@ -177,4 +177,4 @@ const cars = [
 
 ]
 
-export {cars}
+export {cars_data}
