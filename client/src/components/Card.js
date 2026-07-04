@@ -8,7 +8,7 @@ export default function Card({car}){
                 <img src={`http://localhost:5010/${car.image}`} alt="car" className='card-img' />
                     <section className ='description'>
                         <h2>{car.name}</h2>
-                        <div>{car.description}</div>
+                        <p>{car.description}</p>
                     </section>
                     <div className ='btn-section'>
                         <Link to={`car/${car.id}`}><button>Подробнее</button></Link>

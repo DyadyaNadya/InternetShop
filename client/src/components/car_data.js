@@ -1,3 +1,5 @@
+import { data } from "react-router-dom";
+import { fetchCars } from "../Api";
 // import bmwz4 from '../styles/images/cars/bmwz4_2-Photoroom.png'
 import bmwz4 from '../styles/images/cars/bmw_v3.png'
 import skyline from '../styles/images/cars/nissan-Photoroom.png'

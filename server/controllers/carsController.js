@@ -28,11 +28,12 @@ class CarsController{
 
     async createCar(req,res,next){
         try{
-            const {name, description} = req.body
+            let {name, description, specs} = req.body
             const {image} = req.files
             let fileName = uuid.v4() + ".jpg"
             image.mv(path.resolve(__dirname, '..', 'static', fileName))
-            const car =  await Cars.create({name, description, image: fileName})
+            specs = JSON.parse(specs)
+            const car =  await Cars.create({name, description, image: fileName, specs})
             return res.json(car)
         } catch (e) {
             console.log(e.message)

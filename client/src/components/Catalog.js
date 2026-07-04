@@ -3,17 +3,18 @@ import '../styles/Card.css'
 import '../styles/Search.css'
 import Card from './Card'
 import axios from "axios"
-import { cars_data } from './car_data'
+import {cars_data} from './car_data'
 import { useState, useEffect } from 'react'
 import { fetchCars } from '../Api'
 
 export default function Catalog(){
-    const [search, setSearch] = useState('')
     const [cars, setCars] = useState([])
-    useEffect(() => {
+    useEffect(()=> {
         fetchCars().then(data => setCars(data))
     }, [])
     console.log(cars)
+
+    const [search, setSearch] = useState('')
     const filteredCars = cars.filter(car => car.name.toLowerCase().includes(search.toLowerCase()))
 
     return(
@@ -30,10 +31,6 @@ export default function Catalog(){
                 {filteredCars.map(car => (
                     <Card 
                         key={car.id}
-                        // id={car.id}
-                        // name = {car.name}
-                        // description= {car.description}
-                        // image={car.image}
                         car = {car}
                     />
                 ))}

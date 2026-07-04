@@ -8,7 +8,7 @@ const carInfoRouter = require('./carInfoRouter')
 
 router.use('/cars', carsRouter)
 router.use('/user', userRouter)
-router.use('/carinfo', carInfoRouter)
+router.use('/car_info', carInfoRouter)
 router.use('/favorite', favoriteRouter)
 router.use('/centers', centersRouter)
 

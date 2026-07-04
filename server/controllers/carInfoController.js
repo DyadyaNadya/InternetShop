@@ -48,7 +48,8 @@ class CarInfoController {
                 max_speed,
                 acceleration,
                 price,
-                tax
+                tax,
+                carId
             } = req.body
 
             const info = await CarInfo.create({
@@ -57,7 +58,8 @@ class CarInfoController {
                 max_speed,
                 acceleration,
                 price,
-                tax
+                tax,
+                carId
             })
 
             return res.json(info)
