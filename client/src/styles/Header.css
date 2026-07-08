@@ -80,7 +80,7 @@ header{
     display: flex;
     gap: 1rem;
 }
-.cart_button{
+.header_button{
     position: relative;
 
     border: 1px solid rgba(255,0,170,0.25);
@@ -119,9 +119,12 @@ header{
         border 0.3s ease;
 }
 
+.header_button#register{
+    color: var(--main-color);
+}
 /* glow layer */
 
-.cart_button::before{
+.header_button::before{
     content: "";
 
     position: absolute;
@@ -141,7 +144,7 @@ header{
 
 /* hover */
 
-.cart_button:hover{
+.header_button:hover{
     transform: translateY(-3px);
 
     border: 1px solid rgba(0,255,255,0.4);
@@ -151,7 +154,7 @@ header{
         0 0 30px rgba(0,255,255,0.18);
 }
 
-.cart_button:hover::before{
+.header_button:hover::before{
     opacity: 1;
 }
 
@@ -187,6 +190,6 @@ header{
     transition: transform 0.3s ease;
 }
 
-.cart_button:hover .cart_img{
+.header_button:hover .cart_img{
     transform: translateY(2px) scale(1.08);
 }
