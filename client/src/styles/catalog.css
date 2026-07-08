@@ -17,10 +17,12 @@
 
 .catalog{
     /* width: 95%; */
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    /* display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); */
+    display: flex;
+    flex-wrap: wrap;
     margin: 2rem 0;
-    gap: 2rem;
+    gap: 3.8rem;
     
 }
 

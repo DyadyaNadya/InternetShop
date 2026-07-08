@@ -18,3 +18,8 @@ export async function fetchCarId(id) {
     const {data} = await $host.get(`/cars/${id}`)
     return data
 }
+
+export async function fetchCenters(params) {
+    const {data} = await $host.get('/centers')
+    return data
+}

@@ -48,13 +48,17 @@ class CentersController {
         try {
 
             const {
+                city,
                 phone,
-                address
+                address,
+                hours
             } = req.body
 
             const center = await Centers.create({
+                city,
                 phone,
-                address
+                address,
+                hours
             })
 
             return res.json(center)

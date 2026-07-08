@@ -37,10 +37,13 @@ const FavoriteCars = sequelize.define('favorite_cars', {
 
 const Centers = sequelize.define('centers', {
     id: {type: DataTypes.INTEGER, primaryKey: true, autoIncrement: true},
+    city: {type: DataTypes.STRING},
     phone: {type: DataTypes.STRING},
-    address: {type: DataTypes.STRING}
+    address: {type: DataTypes.STRING},
+    hours: {type: DataTypes.TEXT}
 
 })
+
 
 
 

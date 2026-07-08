@@ -28,11 +28,13 @@
 
     grid-template-columns:
         repeat(auto-fit, minmax(320px, 1fr));
-
+    /* display: flex;
+    flex-wrap: wrap; */
     gap: 2rem;
 }
 
 .service-card{
+    /* width: 320px; */
     padding: 2rem;
 
     border-radius: 20px;
