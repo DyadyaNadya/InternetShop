@@ -30,9 +30,10 @@ export default function Modal({Open, Close, modalType}){
             content = (
 
         <form className="register-sign_form">
-          <input className="login_field" placeholder="Логин" />
-          <input className="password_field" placeholder="Пароль" />
-          <button className="sign-resgister_button">Зарегистрироваться</button>
+          <input placeholder="Почта" />
+          <input placeholder="Логин" />
+          <input placeholder="Пароль" />
+          <button className="sign-register_button">Зарегистрироваться</button>
         </form>
             )
             break

@@ -213,6 +213,150 @@
     transform: scale(1.05);
 }
 
+
+/* ОКНО РЕГИСТРАЦИИ/ВХОДА */
+
+.register-sign_form{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.2rem;
+
+}
+
+/* Поля ввода */
+
+.register-sign_form input{
+    width: 75%;
+
+    padding: 0.9rem 1rem;
+
+    border-radius: 12px;
+    border: 1px solid rgba(255,0,170,0.25);
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,0.03),
+            rgba(255,255,255,0.06)
+        );
+
+    color: white;
+
+    font-size: 1rem;
+    font-family: 'Exo';
+
+    outline: none;
+
+    transition:
+        border .3s ease,
+        box-shadow .3s ease,
+        transform .3s ease;
+}
+
+/* Placeholder */
+
+.register-sign_form input::placeholder{
+    color: rgba(255,255,255,.45);
+}
+
+/* Focus */
+
+.register-sign_form input:focus{
+    border-color: rgba(0,255,255,.45);
+
+    box-shadow:
+        0 0 15px rgba(0,255,255,.18),
+        0 0 25px rgba(255,0,170,.12);
+
+    transform: translateY(-2px);
+}
+
+/* Кнопка */
+
+.sign-register_button{
+    width: 85%;
+
+    padding: 1rem;
+
+    border: 1px solid rgba(255,0,170,.3);
+    border-radius: 12px;
+
+    cursor: pointer;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,0,170,.15),
+            rgba(0,255,255,.15)
+        );
+
+    color: white;
+
+    font-size: 1.1rem;
+    font-family: 'Exo';
+
+    transition:
+        transform .3s ease,
+        box-shadow .3s ease,
+        background .3s ease,
+        border .3s ease;
+}
+
+/* Hover */
+
+.sign-register_button:hover{
+    transform: translateY(-3px);
+
+    border-color: rgba(0,255,255,.4);
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,0,170,.28),
+            rgba(0,255,255,.28)
+        );
+
+    box-shadow:
+        0 0 20px rgba(255,0,170,.25),
+        0 0 35px rgba(0,255,255,.18);
+}
+
+/* Active */
+
+.sign-register_button:active{
+    transform: scale(.97);
+}
+
+/* Ссылки */
+
+.register-sign_form a{
+    color: var(--main-color);
+
+    text-decoration: none;
+
+    font-family: 'Exo';
+
+    transition: .3s;
+}
+
+.register-sign_form a:hover{
+    color: white;
+
+    text-shadow:
+        0 0 10px rgba(0,255,255,.45);
+}
+
+/* Подписи */
+
+.register-sign_form label{
+    width: 85%;
+
+    color: rgba(255,255,255,.8);
+
+    font-family: 'Exo';
+}
+
 /* анимация */
 
 @keyframes modalAppear{
