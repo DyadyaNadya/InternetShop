@@ -1,8 +1,27 @@
 import { cars } from "./car_data"
 import '../styles/Modal.css'
 import { useRef, useState } from "react"
+import axios from "axios"
 
 export default function Modal({Open, Close, modalType}){
+    const [email, setEmail] = useState('')
+    const [login, setLogin] = useState('')
+    const [password, setPassword] = useState('')
+
+    const handleSubmit = (e) =>{
+        e.preventDefault()
+        const user = {email, login, password}
+        axios.post('http://localhost:5010/api/user/registration', user)
+        .then(response => {
+            alert("Вы зарегистрированы ", user.data)
+        })
+        .catch(error =>{
+            alert("Ошибка регистрации", error)
+        })
+    }
+
+
+    //ВЫБОР ТИПА МОДАЛЬНОГО ОКНА
     if (!Open) return null
     let title
     let content
@@ -11,16 +30,18 @@ export default function Modal({Open, Close, modalType}){
         case "favorite":
             title = 'Избранное'
             content = (
-            <div className="favorite-item">
-
-                {/* <div className="favorite-info">
-                    <h3>Nissan GT-R R34</h3>
-                    <p>$180 000</p>
-                </div>
-
-                <button className="remove-btn">
-                    Remove
-                </button> */}
+            <div className="favorite-list">
+                {/* <div className="favorite-item">
+    
+                    <div className="favorite-info">
+                        <h3>Nissan GT-R R34</h3>
+                        <p>$180 000</p>
+                    </div>
+    
+                    <button className="remove-btn">
+                        Remove
+                    </button>
+                </div> */}
             </div>
             )
             break
@@ -29,11 +50,11 @@ export default function Modal({Open, Close, modalType}){
             title = 'Регистрация'
             content = (
 
-        <form className="register-sign_form">
-          <input placeholder="Почта" />
-          <input placeholder="Логин" />
-          <input placeholder="Пароль" />
-          <button className="sign-register_button">Зарегистрироваться</button>
+        <form className="register-sign_form" onSubmit={handleSubmit}>
+          <input placeholder="Почта" value={email} onChange={(e) => setEmail(e.target.value)}/>
+          <input placeholder="Логин" value={login} onChange={(e) => setLogin(e.target.value)}/>
+          <input placeholder="Пароль" value={password} onChange={(e) => setPassword(e.target.value)}/>
+          <button className="sign-register_button" type="submit">Зарегистрироваться</button>
         </form>
             )
             break
@@ -45,7 +66,7 @@ export default function Modal({Open, Close, modalType}){
     return (
    
     <div className="modal-overlay" onClick={Close}>
-        <div className="modal_window">
+        <div className="modal_window" onClick={(e) => e.stopPropagation()}>
             <div className="modal_header">
                 <h2>{title}</h2>
                 <button className="modal_close" onClick={Close}>×</button>
@@ -58,3 +79,4 @@ export default function Modal({Open, Close, modalType}){
     </div>
     )
 }
+
