@@ -15,7 +15,7 @@ export default function Header(){
            <div className='button_section'>
                <button className='header_button' onClick={() => {setIsOpen(true); setModalWindowType("favorite")}} id='favorite'><img src= {pink_heart} alt='heart' className='cart_img'/><span className='cart_name'>Избранное</span></button>
                <button className='header_button' id='register' onClick={() => {setIsOpen(true); setModalWindowType("register")}}> <img src={user_logo} alt='user' className='cart_img'/>Регистрация/вход</button>
-               <Modal Open={isOpen} Close={() => setIsOpen(false)} modalType={modalWindowType}/>
+               <Modal Open={isOpen} Close={() => setIsOpen(false)} modalType={modalWindowType} setModalType={setModalWindowType}/>
            </div>
 
 
