@@ -8,7 +8,7 @@ export default function Modal({Open, Close, modalType}){
     const [login, setLogin] = useState('')
     const [password, setPassword] = useState('')
 
-    const handleSubmit = (e) =>{
+    const handleRegisterSubmit = (e) =>{
         e.preventDefault()
         const user = {email, login, password}
         axios.post('http://localhost:5010/api/user/registration', user)
@@ -17,6 +17,23 @@ export default function Modal({Open, Close, modalType}){
         })
         .catch(error =>{
             alert("Ошибка регистрации", error)
+        })
+    }
+
+    const handleLoginSubmit = (e) =>{
+        e.preventDefault()
+        const user = {login, password}
+        axios.post('http://localhost:5010/api/user/login', user)
+        .then(response => {
+            alert('Вы успешно зашли в аккаунт')
+            const data = response.json()
+            localStorage.setItem('userId', data.user.id)
+            localStorage.setItem('login', data.user.login)
+            localStorage.setItem('accessToken', data.accessToken)
+            localStorage.setItem('refreshToken', data.refreshToken)
+        })
+        .catch(error =>{
+            alert("Ошибка входа", error)
         })
     }
 
@@ -50,12 +67,25 @@ export default function Modal({Open, Close, modalType}){
             title = 'Регистрация'
             content = (
 
-        <form className="register-sign_form" onSubmit={handleSubmit}>
+        <form className="register-sign_form" onSubmit={handleRegisterSubmit}>
           <input placeholder="Почта" value={email} onChange={(e) => setEmail(e.target.value)}/>
           <input placeholder="Логин" value={login} onChange={(e) => setLogin(e.target.value)}/>
           <input placeholder="Пароль" value={password} onChange={(e) => setPassword(e.target.value)}/>
           <button className="sign-register_button" type="submit">Зарегистрироваться</button>
+          <p>Если у вас уже есть аккаунт, <a href="#">войдите</a></p>
         </form>
+            )
+            break
+        
+        case "login":
+            title = 'Войти в аккаунт'
+            content =(
+                <form className="register-sign_form" onSubmit={handleLoginSubmit}>
+                    <input placeholder="Логин" value={login} onChange={(e) => setLogin(e.target.value)}/>
+                    <input placeholder="Пароль" value={password} onChange={(e) => setPassword(e.target.value)}/>
+                    <button className="sign-register_button" type="submit">Войти в аккаунт</button>
+
+                </form>
             )
             break
 

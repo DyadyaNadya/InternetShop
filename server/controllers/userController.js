@@ -77,25 +77,25 @@ class UsersController{
 
 async login(req, res, next){
     try {
-        const {email, password} = req.body
+        const {login, password} = req.body
 
-        if (!email || !password){
+        if (!login || !password){
             next(ApiError.badRequest('Данные нормально введи, дурашкинс'))
         }
 
-        const user = await User.findOne({where: {email}})
+        const user = await Users.findOne({where: {login}})
         if (!user){
             next(ApiError.badRequest(error.message))
         }
         const isPasswordValid = await bcrypt.compare(password, user.password);
         if (!isPasswordValid) {
-            return res.status(401).json({ message: 'Неверный email или пароль' });
+            return res.status(401).json({ message: 'Неверный логин или пароль' });
         }
         
         const accessToken = JWT.sign(
             { 
                 id: user.id, 
-                email: user.email,
+                login: user.login,
                 role: user.role 
             },
             process.env.SECRET_KEY, 
@@ -111,12 +111,12 @@ async login(req, res, next){
         return res.json({message: 'Вход выполнен успешно', accessToken, refreshToken, user: {
             id: user.id,
             email: user.email,
-            name: user.name, 
+            login: user.login, 
             role: user.role
         }})
         
     } catch (error) {
-        res.status(500).json({message: 'Ошибка входа'})
+        res.status(500).json({message: error.message})
     }
 }
 
