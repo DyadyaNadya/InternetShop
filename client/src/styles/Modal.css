@@ -225,6 +225,22 @@
 
 }
 
+/* Окно logout */
+
+.logout{
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    align-items: center;
+}
+
+.logout-button_section{
+    display: flex;
+    gap: 0.8rem;
+    align-items: center;
+    width: 90%;
+}
+
 /* Поля ввода */
 
 .register-sign_form input{
@@ -275,7 +291,7 @@
 
 /* Кнопка */
 
-.sign-register_button{
+.modal_button{
     width: 85%;
 
     padding: 1rem;
@@ -306,7 +322,7 @@
 
 /* Hover */
 
-.sign-register_button:hover{
+.modal_button:hover{
     transform: translateY(-3px);
 
     border-color: rgba(0,255,255,.4);
@@ -325,7 +341,7 @@
 
 /* Active */
 
-.sign-register_button:active{
+.modal_button:active{
     transform: scale(.97);
 }
 

@@ -1,12 +1,14 @@
 import { cars } from "./car_data"
 import '../styles/Modal.css'
-import { useRef, useState } from "react"
+import { useContext, useRef, useState } from "react"
 import axios from "axios"
+import { AuthContext } from "../context/AuthContext"
 
 export default function Modal({Open, Close, modalType, setModalType}){
     const [email, setEmail] = useState('')
     const [login, setLogin] = useState('')
     const [password, setPassword] = useState('')
+    const {setUser, setIsAuth} = useContext(AuthContext)
 
     const handleRegisterSubmit = (e) =>{
         e.preventDefault()
@@ -35,6 +37,9 @@ export default function Modal({Open, Close, modalType, setModalType}){
             localStorage.setItem('login', data.user.login)
             localStorage.setItem('accessToken', data.accessToken)
             localStorage.setItem('refreshToken', data.refreshToken)
+
+            setUser(data.user)
+            setIsAuth(true)
         })
         .catch(error =>{
             alert("Ошибка входа")
@@ -44,6 +49,19 @@ export default function Modal({Open, Close, modalType, setModalType}){
         setEmail("")
         setLogin("")
         setPassword("")
+    }
+
+    const handleLogout = () =>{
+        localStorage.removeItem("userId");
+        localStorage.removeItem("login");
+        localStorage.removeItem("accessToken");
+        localStorage.removeItem("refreshToken");
+
+        setUser(null);
+        setIsAuth(false);
+
+        Close();
+
     }
 
 
@@ -80,7 +98,7 @@ export default function Modal({Open, Close, modalType, setModalType}){
           <input placeholder="Почта" value={email} onChange={(e) => setEmail(e.target.value)}/>
           <input placeholder="Логин" value={login} onChange={(e) => setLogin(e.target.value)}/>
           <input placeholder="Пароль" value={password} onChange={(e) => setPassword(e.target.value)}/>
-          <button className="sign-register_button" type="submit">Зарегистрироваться</button>
+          <button className="modal_button" type="submit">Зарегистрироваться</button>
           <p>Если у вас уже есть аккаунт, <a href="#" onClick={(e)=>{
             e.preventDefault()
             setModalType("login")
@@ -95,7 +113,7 @@ export default function Modal({Open, Close, modalType, setModalType}){
                 <form className="register-sign_form" onSubmit={handleLoginSubmit}>
                     <input placeholder="Логин" value={login} onChange={(e) => setLogin(e.target.value)}/>
                     <input placeholder="Пароль" value={password} onChange={(e) => setPassword(e.target.value)}/>
-                    <button className="sign-register_button" type="submit">Войти в аккаунт</button>
+                    <button className="modal_button" type="submit">Войти в аккаунт</button>
                     <p>Нет аккаунта? <a href="#" onClick={(e) => {
                         e.preventDefault()
                         setModalType("register")
@@ -105,6 +123,18 @@ export default function Modal({Open, Close, modalType, setModalType}){
             )
             break
 
+        case "logout":
+            title = 'Выход из аккаунта'
+            content = (
+                <div className="logout">
+                    <p>Вы уверены, что хотите выйти из аккаунта?</p>
+                    <div className="logout-button_section">
+                        <button className="modal_button" onClick={handleLogout}>Да</button>
+                        <button className="modal_button" onClick = {Close}>Нет</button>
+                    </div>
+                </div>
+            )
+            break
         default:
             return null
     }
