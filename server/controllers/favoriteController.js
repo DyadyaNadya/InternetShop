@@ -5,7 +5,11 @@ class FavoriteController {
     async addToFavorites(req, res) {
         try {
 
-            const { userId, carId } = req.body
+            console.log("req.user:", req.user);
+            console.log("req.body:", req.body);
+            
+            const userId = req.user.id
+            const { carId } = req.body
 
             const favorite = await FavoriteCars.create({
                 userId,

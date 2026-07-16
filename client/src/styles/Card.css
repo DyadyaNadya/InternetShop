@@ -253,3 +253,39 @@
 .btn-section button:active{
     transform: scale(0.97);
 }
+
+
+/* КНОПКА ИЗБРАННОГО */
+
+.favorite_button{
+    background: none;
+    border: none;
+    position: absolute;
+    right: 5%;
+    top: 3%;
+    z-index: 10;
+    width: 2rem;
+    height: 2rem;
+}
+
+.favorite_button:hover{
+    cursor: pointer;
+}
+
+
+.favorite_icon{
+    background-image: url('../styles/images/heart.png');
+    width: 2rem;
+    height: 2rem;
+    background-size: cover;
+    transition: 0.4s
+}
+
+.favorite_icon:hover{
+    transform: translateY(-10%) scale(1.05);
+
+}
+
+.favorite_icon.is_active{
+    background-image: url('../styles/images/active-heart.png');
+}
