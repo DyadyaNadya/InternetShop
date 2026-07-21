@@ -33,23 +33,6 @@ const Centers = sequelize.define('centers', {
 })
 
 
-
-// const CarInfo = sequelize.define('car_info', {
-//     id: {type: DataTypes.INTEGER, primaryKey: true, autoIncrement: true},
-//     engine_power: {type: DataTypes.TEXT, },
-//     transmission: {type: DataTypes.TEXT, },
-//     max_speed: {type: DataTypes.TEXT, },
-//     acceleration: {type: DataTypes.TEXT, },
-//     price: {type: DataTypes.TEXT, },
-//     tax: {type: DataTypes.TEXT, }, 
-
-
-// })
-
-
-// Cars.hasOne(CarInfo)
-// CarInfo.belongsTo(Cars)
-
 Users.belongsToMany(Cars, {
     through: FavoriteCars
 })
@@ -62,7 +45,6 @@ Cars.belongsToMany(Users, {
 module.exports = {
     Users,
     Cars,
-    // CarInfo, 
     Centers,
     FavoriteCars
 }

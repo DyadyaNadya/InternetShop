@@ -23,3 +23,14 @@ export async function fetchCenters(params) {
     const {data} = await $host.get('/centers')
     return data
 }
+
+export async function fetchFavorites(){
+    const token = localStorage.getItem('accessToken')
+    const {data} = await axios.get('http://localhost:5010/api/favorite', {
+        headers: {
+            Authorization: `Bearer ${token}`
+        }
+    })
+
+    return data
+}

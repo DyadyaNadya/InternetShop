@@ -7,7 +7,7 @@ class FavoriteController {
 
             console.log("req.user:", req.user);
             console.log("req.body:", req.body);
-            
+
             const userId = req.user.id
             const { carId } = req.body
 
@@ -32,23 +32,27 @@ class FavoriteController {
 
         try {
 
-            const { userId } = req.params
+            const userId  = req.user.id
+            console.log(req.user)
 
             const favorites = await FavoriteCars.findAll({
                 where: {
                     userId
-                },
-                include: [
-                    {
-                        model: Cars
-                    }
-                ]
+                }
+                // include: [
+                //     {
+                //         model: Cars
+                //     }
+                // ]
             })
 
-            return res.json(favorites)
+            const ids = favorites.map(item => item.carId)
+
+            return res.json(ids)
 
         } catch (e) {
 
+            console.log(e)
             console.log(e.message)
 
             return res.status(500).json({
@@ -61,8 +65,17 @@ class FavoriteController {
 
         try {
 
-            const { userId, carId } = req.params
+            const userId = req.user.id
 
+            const {carId} = req.body
+
+            console.log("USER:", req.user);
+            console.log("BODY:", req.body);
+
+            console.log({
+    userId,
+    carId
+});
             const deleted = await FavoriteCars.destroy({
                 where: {
                     userId,

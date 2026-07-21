@@ -6,9 +6,10 @@ import axios from 'axios'
 import { AuthContext } from '../context/AuthContext'
 
 
-export default function Card({car}){
+export default function Card({car, favoriteIds, setFavoriteIds}){
     const {user, isAuth} = useContext(AuthContext)
-    const [isFavorite, setIsFavorite] = useState(false)
+    // const [isFavorite, setIsFavorite] = useState(false)
+    const isFavorite = favoriteIds.includes(car.id)
 
     
     async function handleFavorite(e){
@@ -18,9 +19,31 @@ export default function Card({car}){
             alert('Сперва необходимо зарегистрироваться')
             return
         }
+        const token = localStorage.getItem('accessToken')
+
         try{
-            const token = localStorage.getItem('accessToken')
-            console.log(token)
+
+           if (isFavorite){ 
+            await axios.delete("http://localhost:5010/api/favorite/remove", 
+                {
+                    headers: {
+                        Authorization: `Bearer ${token}`
+                    },
+                
+                    data:{
+                        carId: car.id
+                    }
+
+                }
+            )
+            
+            setFavoriteIds(prev =>
+                prev.filter(id => id !== car.id)
+            );
+            
+        
+        } else {
+            
             await axios.post("http://localhost:5010/api/favorite/add",
             {
                 carId: car.id
@@ -31,8 +54,11 @@ export default function Card({car}){
                     Authorization: `Bearer ${token}`
             }
             });
+            setFavoriteIds(prev => [...prev, car.id]);
 
-        alert('Добавлено в избранное');}
+        }
+        
+    }
 
         catch(error){
             console.log(error)
@@ -44,7 +70,7 @@ export default function Card({car}){
     return(
             <div className="car-card">
                 <img src={`http://localhost:5010/${car.image}`} alt="car" className='card-img' />
-                <button className='favorite_button' onClick={handleFavorite}><div className='favorite_icon'></div></button>
+                <button className='favorite_button' onClick={handleFavorite}><div className= {`favorite_icon ${isFavorite ? 'is_active' : '' }`}></div></button>
                     <section className ='description'>
                         <h2>{car.name}</h2>
                         <p>{car.description}</p>

@@ -4,15 +4,22 @@ import '../styles/Search.css'
 import Card from './Card'
 import axios from "axios"
 import {cars_data} from './car_data'
-import { useState, useEffect } from 'react'
-import { fetchCars } from '../Api'
+import { useState, useEffect, useContext} from 'react'
+import { AuthContext } from '../context/AuthContext'
+import { fetchCars, fetchFavorites } from '../Api'
 
 export default function Catalog(){
+    const {user, isAuth} = useContext(AuthContext)
     const [cars, setCars] = useState([])
+    const [favoriteIds, setFavoriteIds] = useState([])
     useEffect(()=> {
         fetchCars().then(data => setCars(data))
-    }, [])
+        if (isAuth){
+            fetchFavorites().then(setFavoriteIds)
+        }
+    }, [isAuth])
     console.log(cars)
+    console.log(favoriteIds)
 
     const [search, setSearch] = useState('')
     const filteredCars = cars.filter(car => car.name.toLowerCase().includes(search.toLowerCase()))
@@ -32,6 +39,8 @@ export default function Catalog(){
                     <Card 
                         key={car.id}
                         car = {car}
+                        favoriteIds = {favoriteIds}
+                        setFavoriteIds = {setFavoriteIds}
                     />
                 ))}
             </div> 
