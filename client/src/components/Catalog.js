@@ -11,15 +11,19 @@ import { fetchCars, fetchFavorites } from '../Api'
 export default function Catalog(){
     const {user, isAuth} = useContext(AuthContext)
     const [cars, setCars] = useState([])
-    const [favoriteIds, setFavoriteIds] = useState([])
+    const [favoriteCars, setFavoriteCars] = useState([])
     useEffect(()=> {
         fetchCars().then(data => setCars(data))
         if (isAuth){
-            fetchFavorites().then(setFavoriteIds)
+            fetchFavorites().then(setFavoriteCars)
         }
     }, [isAuth])
-    console.log(cars)
-    console.log(favoriteIds)
+
+    const favoriteIds = new Set(
+        favoriteCars.map(car => car.id)
+    )
+    // console.log(cars)
+    console.log(favoriteCars)
 
     const [search, setSearch] = useState('')
     const filteredCars = cars.filter(car => car.name.toLowerCase().includes(search.toLowerCase()))
@@ -40,7 +44,8 @@ export default function Catalog(){
                         key={car.id}
                         car = {car}
                         favoriteIds = {favoriteIds}
-                        setFavoriteIds = {setFavoriteIds}
+                        favoriteCars = {favoriteCars}
+                        setFavoriteCars = {setFavoriteCars}
                     />
                 ))}
             </div> 

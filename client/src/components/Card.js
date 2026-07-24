@@ -6,10 +6,10 @@ import axios from 'axios'
 import { AuthContext } from '../context/AuthContext'
 
 
-export default function Card({car, favoriteIds, setFavoriteIds}){
+export default function Card({car, favoriteIds, favoriteCars, setFavoriteCars}){
     const {user, isAuth} = useContext(AuthContext)
-    // const [isFavorite, setIsFavorite] = useState(false)
-    const isFavorite = favoriteIds.includes(car.id)
+    const isFavorite = favoriteIds.has(car.id)
+    console.log(isFavorite)
 
     
     async function handleFavorite(e){
@@ -37,8 +37,8 @@ export default function Card({car, favoriteIds, setFavoriteIds}){
                 }
             )
             
-            setFavoriteIds(prev =>
-                prev.filter(id => id !== car.id)
+            setFavoriteCars(prev =>
+                prev.filter(item => item.id !== car.id)
             );
             
         
@@ -54,7 +54,7 @@ export default function Card({car, favoriteIds, setFavoriteIds}){
                     Authorization: `Bearer ${token}`
             }
             });
-            setFavoriteIds(prev => [...prev, car.id]);
+            setFavoriteCars(prev => [...prev, car]);
 
         }
         

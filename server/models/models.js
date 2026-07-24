@@ -41,6 +41,26 @@ Cars.belongsToMany(Users, {
     through: FavoriteCars
 })
 
+FavoriteCars.belongsTo(Users,
+    {
+        foreignKey: 'userId'
+    }
+)
+
+Users.hasMany(FavoriteCars, {
+    foreignKey: 'userId'
+});
+
+FavoriteCars.belongsTo(Cars,
+    {
+        foreignKey: 'carId'
+    }
+)
+
+Cars.hasMany(FavoriteCars, {
+    foreignKey: 'carId'
+});
+
 
 module.exports = {
     Users,

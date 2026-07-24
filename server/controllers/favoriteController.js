@@ -1,3 +1,4 @@
+const { json } = require('sequelize');
 const { FavoriteCars, Cars } = require('../models/models')
 
 class FavoriteController {
@@ -32,23 +33,25 @@ class FavoriteController {
 
         try {
 
-            const userId  = req.user.id
+            const userId = req.user.id
             console.log(req.user)
 
             const favorites = await FavoriteCars.findAll({
                 where: {
                     userId
-                }
-                // include: [
-                //     {
-                //         model: Cars
-                //     }
-                // ]
+                },
+                include: [
+                    {
+                        model: Cars
+                    }
+                ]
             })
 
-            const ids = favorites.map(item => item.carId)
+            // console.log(favorites)
+            const cars = favorites.map(item => item.car)
+            console.log(cars)
 
-            return res.json(ids)
+            return res.json(cars)
 
         } catch (e) {
 

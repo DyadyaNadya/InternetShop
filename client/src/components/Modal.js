@@ -1,14 +1,21 @@
 import { cars } from "./car_data"
 import '../styles/Modal.css'
-import { useContext, useRef, useState } from "react"
+import { useContext, useEffect, useRef, useState } from "react"
 import axios from "axios"
 import { AuthContext } from "../context/AuthContext"
+import { fetchFavorites } from "../Api"
 
 export default function Modal({Open, Close, modalType, setModalType}){
     const [email, setEmail] = useState('')
     const [login, setLogin] = useState('')
     const [password, setPassword] = useState('')
     const {setUser, setIsAuth} = useContext(AuthContext)
+    const [favoriteCars, setFavoriteCars] = useState([])
+
+    useEffect(() =>{
+        fetchFavorites().then(setFavoriteCars)
+    }, [])
+
 
     const handleRegisterSubmit = (e) =>{
         e.preventDefault()
@@ -31,7 +38,6 @@ export default function Modal({Open, Close, modalType, setModalType}){
         const user = {login, password}
         axios.post('http://localhost:5010/api/user/login', user)
         .then(response => {
-            alert('Вы успешно зашли в аккаунт')
             const data = response.data
             localStorage.setItem('userId', data.user.id)
             localStorage.setItem('login', data.user.login)
@@ -65,6 +71,7 @@ export default function Modal({Open, Close, modalType, setModalType}){
     }
 
 
+
     //ВЫБОР ТИПА МОДАЛЬНОГО ОКНА
     if (!Open) return null
     let title
@@ -75,17 +82,18 @@ export default function Modal({Open, Close, modalType, setModalType}){
             title = 'Избранное'
             content = (
             <div className="favorite-list">
-                {/* <div className="favorite-item">
+                {favoriteCars.map(car => (
+                    <div className="favorite-item">
     
-                    <div className="favorite-info">
-                        <h3>Nissan GT-R R34</h3>
-                        <p>$180 000</p>
-                    </div>
+                        <div className="favorite-info">
+                        {car.name}
+                        </div>
     
-                    <button className="remove-btn">
+                        {/* <button className="remove-btn" onClick={}>
                         Remove
-                    </button>
-                </div> */}
+                        </button> */}
+                    </div> 
+                ))}
             </div>
             )
             break
@@ -97,7 +105,7 @@ export default function Modal({Open, Close, modalType, setModalType}){
         <form className="register-sign_form" onSubmit={handleRegisterSubmit}>
           <input placeholder="Почта" value={email} onChange={(e) => setEmail(e.target.value)}/>
           <input placeholder="Логин" value={login} onChange={(e) => setLogin(e.target.value)}/>
-          <input placeholder="Пароль" value={password} onChange={(e) => setPassword(e.target.value)}/>
+          <input placeholder="Пароль" value={password} onChange={(e) => setPassword(e.target.value)} type="password"/>
           <button className="modal_button" type="submit">Зарегистрироваться</button>
           <p>Если у вас уже есть аккаунт, <a href="#" onClick={(e)=>{
             e.preventDefault()
@@ -112,7 +120,7 @@ export default function Modal({Open, Close, modalType, setModalType}){
             content =(
                 <form className="register-sign_form" onSubmit={handleLoginSubmit}>
                     <input placeholder="Логин" value={login} onChange={(e) => setLogin(e.target.value)}/>
-                    <input placeholder="Пароль" value={password} onChange={(e) => setPassword(e.target.value)}/>
+                    <input placeholder="Пароль" value={password} onChange={(e) => setPassword(e.target.value)} type="password"/>
                     <button className="modal_button" type="submit">Войти в аккаунт</button>
                     <p>Нет аккаунта? <a href="#" onClick={(e) => {
                         e.preventDefault()

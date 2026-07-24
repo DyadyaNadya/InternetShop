@@ -32,5 +32,6 @@ export async function fetchFavorites(){
         }
     })
 
+    console.log(data)
     return data
 }
