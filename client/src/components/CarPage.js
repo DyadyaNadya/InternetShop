@@ -52,8 +52,8 @@ export default function CarPage(){
                 </div>
                 <div className="technic-section">
                     <img src={money} alt="money"></img>
-                    <p>{car.specs.price}</p>
-                    <p>{car.specs.tax}</p>
+                    <p>Стоимость: {car.specs.price}</p>
+                    <p>Налог: {car.specs.tax}</p>
                                         
                 </div>
             </div>

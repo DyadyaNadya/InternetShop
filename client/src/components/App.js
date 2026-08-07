@@ -8,6 +8,7 @@ import Service from './Service.js'
 import {BrowserRouter, Routes, Route} from 'react-router-dom'
 import Favorites from './Favorites.js';
 import Modal from './Modal.js';
+import Blank from './Blank.js';
 
 
 export default function App() {
@@ -24,6 +25,7 @@ export default function App() {
           <Route path="/car/:id" element={<CarPage />} />
           <Route path="/service" element={<Service />} />
           <Route path="/favorites" element={<Favorites />} />
+          <Route path="/blank" element={<Blank />} />
 
 
         </Routes>

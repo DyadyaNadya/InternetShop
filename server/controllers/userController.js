@@ -99,7 +99,7 @@ async login(req, res, next){
                 role: user.role 
             },
             process.env.SECRET_KEY, 
-            { expiresIn: '15m' } 
+            { expiresIn: '1h' } 
         );
         
         const refreshToken = JWT.sign(
@@ -120,6 +120,41 @@ async login(req, res, next){
     }
 }
 
+
+async refresh(req, res){
+    try{
+        const {refreshToken} = req.body
+        if (!refreshToken){
+            return res.status(401).json({message: "RefreshToken отсутствует"})
+        }
+       
+        const decoded = JWT.verify(refreshToken, process.env.REFRESH_SECRET_KEY)
+        const user = await Users.findByPk(decoded.id)
+
+        if (!user){
+            return res.status(401).json({message: "Такого пользователя нет"})
+        }
+
+        const accessToken = JWT.sign({
+            id: user.id,
+            login: user.login,
+            role: user.role
+        },
+        process.env.SECRET_KEY,{
+            expiresIn: '1h'
+        })
+
+        return res.json({
+            accessToken
+        })
+
+    } catch(e) {
+        return res.status(401).json({
+            message: "RefreshToken недействителен"
+        })
+    }
+
+}
 }
 
 module.exports = new UsersController()

@@ -4,10 +4,13 @@ import pink_heart from '../styles/images/heart.png'
 import { useContext, useEffect, useState } from 'react'
 import axios from 'axios'
 import { AuthContext } from '../context/AuthContext'
+import Modal from './Modal';
 
 
 export default function Card({car, favoriteIds, favoriteCars, setFavoriteCars}){
     const {user, isAuth} = useContext(AuthContext)
+    const [modalWindow, setModalWindow] = useState(null)
+    const [isOpen, setIsOpen] = useState(false)
     const isFavorite = favoriteIds.has(car.id)
     console.log(isFavorite)
 
@@ -77,7 +80,8 @@ export default function Card({car, favoriteIds, favoriteCars, setFavoriteCars}){
                     </section>
                     <div className ='btn-section'>
                         <Link to={`car/${car.id}`}><button>Подробнее</button></Link>
-                        <button>Приобрести</button>
+                        <button onClick={() => {setIsOpen(true); setModalWindow('purchase')}}>Приобрести</button>
+                        <Modal Open={isOpen} Close={() => setIsOpen(false)} modalType={modalWindow} setModalType={setModalWindow}/>
                     </div>
             </div>
     )

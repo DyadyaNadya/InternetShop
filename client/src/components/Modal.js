@@ -143,6 +143,20 @@ export default function Modal({Open, Close, modalType, setModalType}){
                 </div>
             )
             break
+        
+
+        //Нужно сделать функционал, при котором будет осуществляться запись на встречу с дилером. И потом эту модалку использовать везде, где происходит "приобретение автомобиля"
+        case "purchase":
+            title = 'Подтвердите покупку'
+            content = (
+                <div className="purchase_confirm">
+                    Вы уверены?
+                    <div className="logout-button_section">
+                        <button className="modal_button">Да</button>
+                        <button className="modal_button" onClick = {Close}>Нет</button>
+                    </div>
+                </div>
+            )
         default:
             return null
     }

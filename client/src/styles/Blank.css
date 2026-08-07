@@ -1,0 +1,9 @@
+.blank_info{
+    font-size: 5rem;
+    color: var(--pink);
+    text-shadow:
+        0 0 8px rgba(255,0,170,0.8),
+        0 0 18px rgba(255,0,170,0.4);
+    /* text-shadow: 1px 3px 4px var(--main-color); */
+    font-family: 'Exo';
+}

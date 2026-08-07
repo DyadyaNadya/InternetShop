@@ -14,8 +14,8 @@ export default function Navigation(){
                 </li>
 
                 <li>
-                    <Link to="/" className="nav-link">
-                        <span>Рассчитать кредит</span>
+                    <Link to="/blank" className="nav-link">
+                        <span>Пока заглушка</span>
                     </Link>
                 </li>
 
@@ -26,14 +26,14 @@ export default function Navigation(){
                 </li>
 
                 <li>
-                    <Link to="/" className="nav-link">
+                    <Link to="/blank" className="nav-link">
                         <span>Отзывы</span>
                     </Link>
                 </li>
 
                 <li>
-                    <Link to="/" className="nav-link">
-                        <span>Поддержка</span>
+                    <Link to="/blank" className="nav-link">
+                        <span>Контакты</span>
                     </Link>
                 </li>
 
