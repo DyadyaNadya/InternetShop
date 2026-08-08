@@ -80,8 +80,8 @@ export default function Card({car, favoriteIds, favoriteCars, setFavoriteCars}){
                     </section>
                     <div className ='btn-section'>
                         <Link to={`car/${car.id}`}><button>Подробнее</button></Link>
-                        <button onClick={() => {setIsOpen(true); setModalWindow('purchase')}}>Приобрести</button>
-                        <Modal Open={isOpen} Close={() => setIsOpen(false)} modalType={modalWindow} setModalType={setModalWindow}/>
+                        {/* <button onClick={() => {setIsOpen(true); setModalWindow('purchase')}}>Приобрести</button>
+                        <Modal Open={isOpen} Close={() => setIsOpen(false)} modalType={modalWindow} setModalType={setModalWindow}/> */}
                     </div>
             </div>
     )

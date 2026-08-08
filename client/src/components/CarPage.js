@@ -1,4 +1,4 @@
-import { useParams } from "react-router-dom";
+import { useParams, Link } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { fetchCarId, fetchCars } from "../Api";
 import {cars_data} from "./car_data";
@@ -29,9 +29,11 @@ export default function CarPage(){
                 <div className="car-description">
                     <h1>{car.name}</h1>
                     {car.description}
-                    <button className="buy-btn">
-                        Купить автомобиль
-                    </button>
+                    <Link to={'/service'}>
+                        <button className="buy-btn">
+                            Купить автомобиль
+                        </button>
+                    </Link>
                 </div>
             </div>
             <div className="car-specs">
