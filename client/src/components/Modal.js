@@ -157,6 +157,8 @@ export default function Modal({Open, Close, modalType, setModalType}){
                     </div>
                 </div>
             )
+            break
+            
         default:
             return null
     }

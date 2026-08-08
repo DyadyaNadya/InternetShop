@@ -105,7 +105,7 @@ async login(req, res, next){
         const refreshToken = JWT.sign(
             {id: user.id},
             process.env.REFRESH_SECRET_KEY, 
-            { expiresIn: '2h' } 
+            { expiresIn: '30d' } 
         );
 
         return res.json({message: 'Вход выполнен успешно', accessToken, refreshToken, user: {

@@ -39,11 +39,14 @@ export async function fetchFavorites(){
 $host.interceptors.response.use(
     response => response, 
     async error => {
-        if (error.response?.status === 401){
+        const originalRequest = error.config
+        if (error.response?.status === 401 && !originalRequest._retry && !originalRequest.url.includes('/user/refresh')){
+
+            originalRequest._retry = true
             try{
                 const refreshToken = localStorage.getItem("refreshToken")
 
-                const {data} = await $host.post('/user/refresh',
+                const {data} = await axios.post('http://localhost:5010/api/user/refresh',
                     {
                         refreshToken
                     }
@@ -53,13 +56,13 @@ $host.interceptors.response.use(
                     data.accessToken
                 )
                 
-                error.config.headers.Authorization = `Bearer: ${data.accessToken}`
-                return axios(error.config)
+                originalRequest.headers.Authorization = `Bearer: ${data.accessToken}`
+                return $host(originalRequest)
 
-            } catch {   
+            } catch (e) {   
 
                 localStorage.clear()
-                window.location.reload()
+                // window.location.reload()
 
             }
 
