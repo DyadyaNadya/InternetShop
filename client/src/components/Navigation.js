@@ -14,8 +14,8 @@ export default function Navigation(){
                 </li>
 
                 <li>
-                    <Link to="/blank" className="nav-link">
-                        <span>Пока заглушка</span>
+                    <Link to="/services" className="nav-link">
+                        <span>Услуги</span>
                     </Link>
                 </li>
 

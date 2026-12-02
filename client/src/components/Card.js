@@ -4,6 +4,7 @@ import { useContext, useState } from 'react'
 import { AuthContext } from '../context/AuthContext'
 import { addFavorite, removeFavorite } from '../Api'
 import Modal from './Modal'
+import { getCarImage } from '../carImages'
 
 
 export default function Card({car, favoriteIds, setFavoriteCars}){
@@ -55,7 +56,7 @@ export default function Card({car, favoriteIds, setFavoriteCars}){
 
     return(
             <div className="car-card">
-                <img src={`http://localhost:5010/${car.image}`} alt={car.name} className='card-img' />
+                <img src={getCarImage(car)} alt={car.name} className='card-img' />
                 <button className='favorite_button' onClick={handleFavorite} disabled={pending} aria-label={`${isFavorite ? 'Убрать из избранного' : 'Добавить в избранное'}: ${car.name}`} aria-pressed={isFavorite}><div className= {`favorite_icon ${isFavorite ? 'is_active' : '' }`}></div></button>
                     <section className ='description'>
                         <h2>{car.name}</h2>

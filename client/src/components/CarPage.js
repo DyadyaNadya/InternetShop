@@ -6,6 +6,7 @@ import transmission from '../styles/images/transmission.png'
 import speedometer from '../styles/images/speedometer.png'
 import money from '../styles/images/money.png'
 import '../styles/CarPage.css'
+import { getCarImage } from '../carImages'
 
 export default function CarPage() {
     const [car, setCar] = useState(null)
@@ -46,7 +47,7 @@ export default function CarPage() {
             <Link to='/#catalog' className='car-back'>← Вернуться в каталог</Link>
             <div className='car-showcase'>
                 <div className='car-image-frame'>
-                    <img src={`http://localhost:5010/${car.image}`} alt={car.name} className='car-img' />
+                    <img src={getCarImage(car)} alt={car.name} className='car-img' />
                 </div>
                 <div className='car-description'>
                     <p className='car-eyebrow'>Автомобиль из каталога</p>

@@ -1,0 +1,908 @@
+{
+  "info": {
+    "name": "CAR heat — 20 автомобилей",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "01. Porsche 911 Carrera 992",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "name",
+              "value": "Porsche 911 Carrera 992",
+              "type": "text"
+            },
+            {
+              "key": "description",
+              "value": "Porsche 911 Carrera 992 — автомобиль со спортивным характером. Характеристики приведены ориентировочно и зависят от комплектации.",
+              "type": "text"
+            },
+            {
+              "key": "specs",
+              "value": "{\"engine_power\": \"385 л.с.\", \"transmission\": \"8-ст. PDK\", \"max_speed\": \"293 км/ч\", \"acceleration\": \"0–100 км/ч: около 4,2 с\", \"price\": \"Уточняется\", \"tax\": \"Уточняется\"}",
+              "type": "text"
+            },
+            {
+              "key": "image",
+              "type": "file",
+              "src": "C:\\Users\\vorte\\Documents\\GitHub\\InternetShop\\catalog-seed\\images\\01.png"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:5010/api/cars/create",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5010",
+          "path": [
+            "api",
+            "cars",
+            "create"
+          ]
+        }
+      }
+    },
+    {
+      "name": "02. Nissan GT-R R35",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "name",
+              "value": "Nissan GT-R R35",
+              "type": "text"
+            },
+            {
+              "key": "description",
+              "value": "Nissan GT-R R35 — автомобиль со спортивным характером. Характеристики приведены ориентировочно и зависят от комплектации.",
+              "type": "text"
+            },
+            {
+              "key": "specs",
+              "value": "{\"engine_power\": \"570 л.с.\", \"transmission\": \"6-ст. роботизированная\", \"max_speed\": \"315 км/ч\", \"acceleration\": \"0–100 км/ч: около 2,8 с\", \"price\": \"Уточняется\", \"tax\": \"Уточняется\"}",
+              "type": "text"
+            },
+            {
+              "key": "image",
+              "type": "file",
+              "src": "C:\\Users\\vorte\\Documents\\GitHub\\InternetShop\\catalog-seed\\images\\02.png"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:5010/api/cars/create",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5010",
+          "path": [
+            "api",
+            "cars",
+            "create"
+          ]
+        }
+      }
+    },
+    {
+      "name": "03. Ford Mustang GT S550",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "name",
+              "value": "Ford Mustang GT S550",
+              "type": "text"
+            },
+            {
+              "key": "description",
+              "value": "Ford Mustang GT S550 — автомобиль со спортивным характером. Характеристики приведены ориентировочно и зависят от комплектации.",
+              "type": "text"
+            },
+            {
+              "key": "specs",
+              "value": "{\"engine_power\": \"450 л.с.\", \"transmission\": \"6-ст. МКПП или 10-ст. АКПП\", \"max_speed\": \"250 км/ч\", \"acceleration\": \"0–100 км/ч: около 4,5 с\", \"price\": \"Уточняется\", \"tax\": \"Уточняется\"}",
+              "type": "text"
+            },
+            {
+              "key": "image",
+              "type": "file",
+              "src": "C:\\Users\\vorte\\Documents\\GitHub\\InternetShop\\catalog-seed\\images\\03.png"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:5010/api/cars/create",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5010",
+          "path": [
+            "api",
+            "cars",
+            "create"
+          ]
+        }
+      }
+    },
+    {
+      "name": "04. Toyota GR Supra A90",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "name",
+              "value": "Toyota GR Supra A90",
+              "type": "text"
+            },
+            {
+              "key": "description",
+              "value": "Toyota GR Supra A90 — автомобиль со спортивным характером. Характеристики приведены ориентировочно и зависят от комплектации.",
+              "type": "text"
+            },
+            {
+              "key": "specs",
+              "value": "{\"engine_power\": \"340 л.с.\", \"transmission\": \"8-ст. АКПП\", \"max_speed\": \"250 км/ч\", \"acceleration\": \"0–100 км/ч: около 4,3 с\", \"price\": \"Уточняется\", \"tax\": \"Уточняется\"}",
+              "type": "text"
+            },
+            {
+              "key": "image",
+              "type": "file",
+              "src": "C:\\Users\\vorte\\Documents\\GitHub\\InternetShop\\catalog-seed\\images\\04.png"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:5010/api/cars/create",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5010",
+          "path": [
+            "api",
+            "cars",
+            "create"
+          ]
+        }
+      }
+    },
+    {
+      "name": "05. Audi R8 V10",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "name",
+              "value": "Audi R8 V10",
+              "type": "text"
+            },
+            {
+              "key": "description",
+              "value": "Audi R8 V10 — автомобиль со спортивным характером. Характеристики приведены ориентировочно и зависят от комплектации.",
+              "type": "text"
+            },
+            {
+              "key": "specs",
+              "value": "{\"engine_power\": \"570–620 л.с.\", \"transmission\": \"7-ст. S tronic\", \"max_speed\": \"до 331 км/ч\", \"acceleration\": \"0–100 км/ч: около 3,2–3,5 с\", \"price\": \"Уточняется\", \"tax\": \"Уточняется\"}",
+              "type": "text"
+            },
+            {
+              "key": "image",
+              "type": "file",
+              "src": "C:\\Users\\vorte\\Documents\\GitHub\\InternetShop\\catalog-seed\\images\\05.png"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:5010/api/cars/create",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5010",
+          "path": [
+            "api",
+            "cars",
+            "create"
+          ]
+        }
+      }
+    },
+    {
+      "name": "06. Mercedes-AMG GT",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "name",
+              "value": "Mercedes-AMG GT",
+              "type": "text"
+            },
+            {
+              "key": "description",
+              "value": "Mercedes-AMG GT — автомобиль со спортивным характером. Характеристики приведены ориентировочно и зависят от комплектации.",
+              "type": "text"
+            },
+            {
+              "key": "specs",
+              "value": "{\"engine_power\": \"476–585 л.с.\", \"transmission\": \"7-ст. роботизированная\", \"max_speed\": \"до 318 км/ч\", \"acceleration\": \"0–100 км/ч: около 3,6–4,0 с\", \"price\": \"Уточняется\", \"tax\": \"Уточняется\"}",
+              "type": "text"
+            },
+            {
+              "key": "image",
+              "type": "file",
+              "src": "C:\\Users\\vorte\\Documents\\GitHub\\InternetShop\\catalog-seed\\images\\06.png"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:5010/api/cars/create",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5010",
+          "path": [
+            "api",
+            "cars",
+            "create"
+          ]
+        }
+      }
+    },
+    {
+      "name": "07. Lexus LC 500",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "name",
+              "value": "Lexus LC 500",
+              "type": "text"
+            },
+            {
+              "key": "description",
+              "value": "Lexus LC 500 — автомобиль со спортивным характером. Характеристики приведены ориентировочно и зависят от комплектации.",
+              "type": "text"
+            },
+            {
+              "key": "specs",
+              "value": "{\"engine_power\": \"477 л.с.\", \"transmission\": \"10-ст. АКПП\", \"max_speed\": \"270 км/ч\", \"acceleration\": \"0–100 км/ч: около 4,7 с\", \"price\": \"Уточняется\", \"tax\": \"Уточняется\"}",
+              "type": "text"
+            },
+            {
+              "key": "image",
+              "type": "file",
+              "src": "C:\\Users\\vorte\\Documents\\GitHub\\InternetShop\\catalog-seed\\images\\07.png"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:5010/api/cars/create",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5010",
+          "path": [
+            "api",
+            "cars",
+            "create"
+          ]
+        }
+      }
+    },
+    {
+      "name": "08. Chevrolet Corvette C8",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "name",
+              "value": "Chevrolet Corvette C8",
+              "type": "text"
+            },
+            {
+              "key": "description",
+              "value": "Chevrolet Corvette C8 — автомобиль со спортивным характером. Характеристики приведены ориентировочно и зависят от комплектации.",
+              "type": "text"
+            },
+            {
+              "key": "specs",
+              "value": "{\"engine_power\": \"495 л.с.\", \"transmission\": \"8-ст. роботизированная\", \"max_speed\": \"до 312 км/ч\", \"acceleration\": \"0–100 км/ч: около 3,0 с\", \"price\": \"Уточняется\", \"tax\": \"Уточняется\"}",
+              "type": "text"
+            },
+            {
+              "key": "image",
+              "type": "file",
+              "src": "C:\\Users\\vorte\\Documents\\GitHub\\InternetShop\\catalog-seed\\images\\08.png"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:5010/api/cars/create",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5010",
+          "path": [
+            "api",
+            "cars",
+            "create"
+          ]
+        }
+      }
+    },
+    {
+      "name": "09. Mazda RX-7 FD",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "name",
+              "value": "Mazda RX-7 FD",
+              "type": "text"
+            },
+            {
+              "key": "description",
+              "value": "Mazda RX-7 FD — автомобиль со спортивным характером. Характеристики приведены ориентировочно и зависят от комплектации.",
+              "type": "text"
+            },
+            {
+              "key": "specs",
+              "value": "{\"engine_power\": \"255–280 л.с.\", \"transmission\": \"5-ст. МКПП\", \"max_speed\": \"около 250 км/ч\", \"acceleration\": \"0–100 км/ч: около 5,0 с\", \"price\": \"Уточняется\", \"tax\": \"Уточняется\"}",
+              "type": "text"
+            },
+            {
+              "key": "image",
+              "type": "file",
+              "src": "C:\\Users\\vorte\\Documents\\GitHub\\InternetShop\\catalog-seed\\images\\09.png"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:5010/api/cars/create",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5010",
+          "path": [
+            "api",
+            "cars",
+            "create"
+          ]
+        }
+      }
+    },
+    {
+      "name": "10. Honda NSX NA1",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "name",
+              "value": "Honda NSX NA1",
+              "type": "text"
+            },
+            {
+              "key": "description",
+              "value": "Honda NSX NA1 — автомобиль со спортивным характером. Характеристики приведены ориентировочно и зависят от комплектации.",
+              "type": "text"
+            },
+            {
+              "key": "specs",
+              "value": "{\"engine_power\": \"274–280 л.с.\", \"transmission\": \"5-ст. МКПП\", \"max_speed\": \"около 270 км/ч\", \"acceleration\": \"0–100 км/ч: около 5,5 с\", \"price\": \"Уточняется\", \"tax\": \"Уточняется\"}",
+              "type": "text"
+            },
+            {
+              "key": "image",
+              "type": "file",
+              "src": "C:\\Users\\vorte\\Documents\\GitHub\\InternetShop\\catalog-seed\\images\\10.png"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:5010/api/cars/create",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5010",
+          "path": [
+            "api",
+            "cars",
+            "create"
+          ]
+        }
+      }
+    },
+    {
+      "name": "11. Subaru Impreza WRX STI 2005",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "name",
+              "value": "Subaru Impreza WRX STI 2005",
+              "type": "text"
+            },
+            {
+              "key": "description",
+              "value": "Subaru Impreza WRX STI 2005 — автомобиль со спортивным характером. Характеристики приведены ориентировочно и зависят от комплектации.",
+              "type": "text"
+            },
+            {
+              "key": "specs",
+              "value": "{\"engine_power\": \"280–300 л.с.\", \"transmission\": \"6-ст. МКПП\", \"max_speed\": \"около 250 км/ч\", \"acceleration\": \"0–100 км/ч: около 5,0 с\", \"price\": \"Уточняется\", \"tax\": \"Уточняется\"}",
+              "type": "text"
+            },
+            {
+              "key": "image",
+              "type": "file",
+              "src": "C:\\Users\\vorte\\Documents\\GitHub\\InternetShop\\catalog-seed\\images\\11.png"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:5010/api/cars/create",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5010",
+          "path": [
+            "api",
+            "cars",
+            "create"
+          ]
+        }
+      }
+    },
+    {
+      "name": "12. Mitsubishi Lancer Evolution IX",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "name",
+              "value": "Mitsubishi Lancer Evolution IX",
+              "type": "text"
+            },
+            {
+              "key": "description",
+              "value": "Mitsubishi Lancer Evolution IX — автомобиль со спортивным характером. Характеристики приведены ориентировочно и зависят от комплектации.",
+              "type": "text"
+            },
+            {
+              "key": "specs",
+              "value": "{\"engine_power\": \"280 л.с.\", \"transmission\": \"6-ст. МКПП\", \"max_speed\": \"около 250 км/ч\", \"acceleration\": \"0–100 км/ч: около 5,7 с\", \"price\": \"Уточняется\", \"tax\": \"Уточняется\"}",
+              "type": "text"
+            },
+            {
+              "key": "image",
+              "type": "file",
+              "src": "C:\\Users\\vorte\\Documents\\GitHub\\InternetShop\\catalog-seed\\images\\12.png"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:5010/api/cars/create",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5010",
+          "path": [
+            "api",
+            "cars",
+            "create"
+          ]
+        }
+      }
+    },
+    {
+      "name": "13. Nissan 370Z",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "name",
+              "value": "Nissan 370Z",
+              "type": "text"
+            },
+            {
+              "key": "description",
+              "value": "Nissan 370Z — автомобиль со спортивным характером. Характеристики приведены ориентировочно и зависят от комплектации.",
+              "type": "text"
+            },
+            {
+              "key": "specs",
+              "value": "{\"engine_power\": \"328–344 л.с.\", \"transmission\": \"6-ст. МКПП или 7-ст. АКПП\", \"max_speed\": \"250 км/ч\", \"acceleration\": \"0–100 км/ч: около 5,3 с\", \"price\": \"Уточняется\", \"tax\": \"Уточняется\"}",
+              "type": "text"
+            },
+            {
+              "key": "image",
+              "type": "file",
+              "src": "C:\\Users\\vorte\\Documents\\GitHub\\InternetShop\\catalog-seed\\images\\13.png"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:5010/api/cars/create",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5010",
+          "path": [
+            "api",
+            "cars",
+            "create"
+          ]
+        }
+      }
+    },
+    {
+      "name": "14. BMW M4 G82",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "name",
+              "value": "BMW M4 G82",
+              "type": "text"
+            },
+            {
+              "key": "description",
+              "value": "BMW M4 G82 — автомобиль со спортивным характером. Характеристики приведены ориентировочно и зависят от комплектации.",
+              "type": "text"
+            },
+            {
+              "key": "specs",
+              "value": "{\"engine_power\": \"480–510 л.с.\", \"transmission\": \"6-ст. МКПП или 8-ст. АКПП\", \"max_speed\": \"до 290 км/ч\", \"acceleration\": \"0–100 км/ч: около 3,5–4,2 с\", \"price\": \"Уточняется\", \"tax\": \"Уточняется\"}",
+              "type": "text"
+            },
+            {
+              "key": "image",
+              "type": "file",
+              "src": "C:\\Users\\vorte\\Documents\\GitHub\\InternetShop\\catalog-seed\\images\\14.png"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:5010/api/cars/create",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5010",
+          "path": [
+            "api",
+            "cars",
+            "create"
+          ]
+        }
+      }
+    },
+    {
+      "name": "15. Audi RS6 Avant C8",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "name",
+              "value": "Audi RS6 Avant C8",
+              "type": "text"
+            },
+            {
+              "key": "description",
+              "value": "Audi RS6 Avant C8 — автомобиль со спортивным характером. Характеристики приведены ориентировочно и зависят от комплектации.",
+              "type": "text"
+            },
+            {
+              "key": "specs",
+              "value": "{\"engine_power\": \"600 л.с.\", \"transmission\": \"8-ст. АКПП\", \"max_speed\": \"до 305 км/ч\", \"acceleration\": \"0–100 км/ч: около 3,6 с\", \"price\": \"Уточняется\", \"tax\": \"Уточняется\"}",
+              "type": "text"
+            },
+            {
+              "key": "image",
+              "type": "file",
+              "src": "C:\\Users\\vorte\\Documents\\GitHub\\InternetShop\\catalog-seed\\images\\15.png"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:5010/api/cars/create",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5010",
+          "path": [
+            "api",
+            "cars",
+            "create"
+          ]
+        }
+      }
+    },
+    {
+      "name": "16. Porsche 718 Cayman GT4",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "name",
+              "value": "Porsche 718 Cayman GT4",
+              "type": "text"
+            },
+            {
+              "key": "description",
+              "value": "Porsche 718 Cayman GT4 — автомобиль со спортивным характером. Характеристики приведены ориентировочно и зависят от комплектации.",
+              "type": "text"
+            },
+            {
+              "key": "specs",
+              "value": "{\"engine_power\": \"420 л.с.\", \"transmission\": \"6-ст. МКПП или 7-ст. PDK\", \"max_speed\": \"до 304 км/ч\", \"acceleration\": \"0–100 км/ч: около 3,9–4,4 с\", \"price\": \"Уточняется\", \"tax\": \"Уточняется\"}",
+              "type": "text"
+            },
+            {
+              "key": "image",
+              "type": "file",
+              "src": "C:\\Users\\vorte\\Documents\\GitHub\\InternetShop\\catalog-seed\\images\\16.png"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:5010/api/cars/create",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5010",
+          "path": [
+            "api",
+            "cars",
+            "create"
+          ]
+        }
+      }
+    },
+    {
+      "name": "17. Lamborghini Huracan",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "name",
+              "value": "Lamborghini Huracan",
+              "type": "text"
+            },
+            {
+              "key": "description",
+              "value": "Lamborghini Huracan — автомобиль со спортивным характером. Характеристики приведены ориентировочно и зависят от комплектации.",
+              "type": "text"
+            },
+            {
+              "key": "specs",
+              "value": "{\"engine_power\": \"610–640 л.с.\", \"transmission\": \"7-ст. роботизированная\", \"max_speed\": \"более 320 км/ч\", \"acceleration\": \"0–100 км/ч: около 2,9–3,4 с\", \"price\": \"Уточняется\", \"tax\": \"Уточняется\"}",
+              "type": "text"
+            },
+            {
+              "key": "image",
+              "type": "file",
+              "src": "C:\\Users\\vorte\\Documents\\GitHub\\InternetShop\\catalog-seed\\images\\17.png"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:5010/api/cars/create",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5010",
+          "path": [
+            "api",
+            "cars",
+            "create"
+          ]
+        }
+      }
+    },
+    {
+      "name": "18. Ferrari 488 GTB",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "name",
+              "value": "Ferrari 488 GTB",
+              "type": "text"
+            },
+            {
+              "key": "description",
+              "value": "Ferrari 488 GTB — автомобиль со спортивным характером. Характеристики приведены ориентировочно и зависят от комплектации.",
+              "type": "text"
+            },
+            {
+              "key": "specs",
+              "value": "{\"engine_power\": \"670 л.с.\", \"transmission\": \"7-ст. роботизированная\", \"max_speed\": \"более 330 км/ч\", \"acceleration\": \"0–100 км/ч: около 3,0 с\", \"price\": \"Уточняется\", \"tax\": \"Уточняется\"}",
+              "type": "text"
+            },
+            {
+              "key": "image",
+              "type": "file",
+              "src": "C:\\Users\\vorte\\Documents\\GitHub\\InternetShop\\catalog-seed\\images\\18.png"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:5010/api/cars/create",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5010",
+          "path": [
+            "api",
+            "cars",
+            "create"
+          ]
+        }
+      }
+    },
+    {
+      "name": "19. Jaguar F-Type R",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "name",
+              "value": "Jaguar F-Type R",
+              "type": "text"
+            },
+            {
+              "key": "description",
+              "value": "Jaguar F-Type R — автомобиль со спортивным характером. Характеристики приведены ориентировочно и зависят от комплектации.",
+              "type": "text"
+            },
+            {
+              "key": "specs",
+              "value": "{\"engine_power\": \"550–575 л.с.\", \"transmission\": \"8-ст. АКПП\", \"max_speed\": \"300 км/ч\", \"acceleration\": \"0–100 км/ч: около 3,7–4,1 с\", \"price\": \"Уточняется\", \"tax\": \"Уточняется\"}",
+              "type": "text"
+            },
+            {
+              "key": "image",
+              "type": "file",
+              "src": "C:\\Users\\vorte\\Documents\\GitHub\\InternetShop\\catalog-seed\\images\\19.png"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:5010/api/cars/create",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5010",
+          "path": [
+            "api",
+            "cars",
+            "create"
+          ]
+        }
+      }
+    },
+    {
+      "name": "20. Mercedes-AMG C63 S W205",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "name",
+              "value": "Mercedes-AMG C63 S W205",
+              "type": "text"
+            },
+            {
+              "key": "description",
+              "value": "Mercedes-AMG C63 S W205 — автомобиль со спортивным характером. Характеристики приведены ориентировочно и зависят от комплектации.",
+              "type": "text"
+            },
+            {
+              "key": "specs",
+              "value": "{\"engine_power\": \"510 л.с.\", \"transmission\": \"7-ст. или 9-ст. АКПП\", \"max_speed\": \"до 290 км/ч\", \"acceleration\": \"0–100 км/ч: около 4,0 с\", \"price\": \"Уточняется\", \"tax\": \"Уточняется\"}",
+              "type": "text"
+            },
+            {
+              "key": "image",
+              "type": "file",
+              "src": "C:\\Users\\vorte\\Documents\\GitHub\\InternetShop\\catalog-seed\\images\\20.png"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:5010/api/cars/create",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5010",
+          "path": [
+            "api",
+            "cars",
+            "create"
+          ]
+        }
+      }
+    }
+  ]
+}
