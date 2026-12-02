@@ -22,4 +22,7 @@ body {
   
 }
 
+/* Единая заметная рамка при управлении клавиатурой. */
+:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
 

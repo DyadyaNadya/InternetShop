@@ -12,3 +12,7 @@
     
 }
 
+.search-label { color: #f1f1f4; margin-bottom: 0.5rem; font-size: 1rem; }
+.catalog-status, .catalog-empty { color: #e5e5eb; line-height: 1.5; margin: 1rem 0 0; }
+.catalog-empty { margin-bottom: 1rem; }
+

@@ -1,40 +1,36 @@
 import '../styles/Card.css'
 import { Link } from 'react-router-dom'
-import { useContext } from 'react'
-import axios from 'axios'
+import { useContext, useState } from 'react'
 import { AuthContext } from '../context/AuthContext'
+import { addFavorite, removeFavorite } from '../Api'
+import Modal from './Modal'
 
 
 export default function Card({car, favoriteIds, setFavoriteCars}){
     const {isAuth} = useContext(AuthContext)
     const isFavorite = favoriteIds.has(car.id)
-    console.log(isFavorite)
+    const [loginOpen, setLoginOpen] = useState(false)
+    const [modalType, setModalType] = useState('login')
+    const [error, setError] = useState('')
+    const [pending, setPending] = useState(false)
 
     
     async function handleFavorite(e){
         e.preventDefault()
 
         if (!isAuth){
-            alert('Сперва необходимо зарегистрироваться')
+            setModalType('login')
+            setLoginOpen(true)
             return
         }
-        const token = localStorage.getItem('accessToken')
+        if (pending) return
+        setPending(true)
+        setError('')
 
         try{
 
            if (isFavorite){ 
-            await axios.delete("http://localhost:5010/api/favorite/remove", 
-                {
-                    headers: {
-                        Authorization: `Bearer ${token}`
-                    },
-                
-                    data:{
-                        carId: car.id
-                    }
-
-                }
-            )
+            await removeFavorite(car.id)
             
             setFavoriteCars(prev =>
                 prev.filter(item => item.id !== car.id)
@@ -43,16 +39,7 @@ export default function Card({car, favoriteIds, setFavoriteCars}){
         
         } else {
             
-            await axios.post("http://localhost:5010/api/favorite/add",
-            {
-                carId: car.id
-            },
-
-            {
-                headers: {
-                    Authorization: `Bearer ${token}`
-            }
-            });
+            await addFavorite(car.id)
             setFavoriteCars(prev => [...prev, car]);
 
         }
@@ -60,8 +47,8 @@ export default function Card({car, favoriteIds, setFavoriteCars}){
     }
 
         catch(error){
-            console.log(error)
-        }
+            setError('Не удалось изменить избранное. Попробуйте ещё раз.')
+        } finally { setPending(false) }
 
 
     }
@@ -69,10 +56,11 @@ export default function Card({car, favoriteIds, setFavoriteCars}){
     return(
             <div className="car-card">
                 <img src={`http://localhost:5010/${car.image}`} alt={car.name} className='card-img' />
-                <button className='favorite_button' onClick={handleFavorite} aria-label={`${isFavorite ? 'Убрать из избранного' : 'Добавить в избранное'}: ${car.name}`} aria-pressed={isFavorite}><div className= {`favorite_icon ${isFavorite ? 'is_active' : '' }`}></div></button>
+                <button className='favorite_button' onClick={handleFavorite} disabled={pending} aria-label={`${isFavorite ? 'Убрать из избранного' : 'Добавить в избранное'}: ${car.name}`} aria-pressed={isFavorite}><div className= {`favorite_icon ${isFavorite ? 'is_active' : '' }`}></div></button>
                     <section className ='description'>
                         <h2>{car.name}</h2>
                         <p>{car.description}</p>
+                        {error && <p className='card-error' role='alert'>{error}</p>}
                         {/* Характеристики берём из данных автомобиля; отсутствие значения не ломает карточку. */}
                         <dl className='card-specs'>
                             <div><dt>Мощность</dt><dd>{car.specs?.engine_power || 'Не указана'}</dd></div>
@@ -82,6 +70,7 @@ export default function Card({car, favoriteIds, setFavoriteCars}){
                     <div className ='btn-section'>
                         <Link to={`car/${car.id}`}>Подробнее</Link>
                     </div>
+                    <Modal Open={loginOpen} Close={() => setLoginOpen(false)} modalType={modalType} setModalType={setModalType} favoritePrompt />
             </div>
     )
 }

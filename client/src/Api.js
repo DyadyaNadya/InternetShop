@@ -32,8 +32,15 @@ export async function fetchFavorites(){
         }
     })
 
-    console.log(data)
     return data
+}
+
+// Запросы изменения избранного используют тот же обработчик обновления токена.
+export async function addFavorite(carId) {
+    return $host.post('/favorite/add', {carId}, {headers: {Authorization: `Bearer ${localStorage.getItem('accessToken')}`}})
+}
+export async function removeFavorite(carId) {
+    return $host.delete('/favorite/remove', {data: {carId}, headers: {Authorization: `Bearer ${localStorage.getItem('accessToken')}`}})
 }
 
 $host.interceptors.response.use(
@@ -56,13 +63,14 @@ $host.interceptors.response.use(
                     data.accessToken
                 )
                 
-                originalRequest.headers.Authorization = `Bearer: ${data.accessToken}`
+                originalRequest.headers.Authorization = `Bearer ${data.accessToken}`
                 return $host(originalRequest)
 
             } catch (e) {   
 
-                localStorage.clear()
-                // window.location.reload()
+                // Синхронизируем интерфейс с истёкшей сессией, не затрагивая другие данные сайта.
+                ;['userId', 'login', 'accessToken', 'refreshToken'].forEach(key => localStorage.removeItem(key))
+                window.dispatchEvent(new Event('auth-expired'))
 
             }
 

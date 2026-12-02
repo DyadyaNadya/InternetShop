@@ -282,9 +282,14 @@
     right: 5%;
     top: 3%;
     z-index: 10;
-    width: 2rem;
-    height: 2rem;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    padding: 0;
 }
+
+.card-error { color: #ffc9d2 !important; }
 
 .favorite_button:hover{
     cursor: pointer;

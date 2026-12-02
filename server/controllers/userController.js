@@ -80,12 +80,12 @@ async login(req, res, next){
         const {login, password} = req.body
 
         if (!login || !password){
-            next(ApiError.badRequest('Данные нормально введи, дурашкинс'))
+            return res.status(400).json({message: 'Введите логин и пароль'})
         }
 
         const user = await Users.findOne({where: {login}})
         if (!user){
-            next(ApiError.badRequest(error.message))
+            return res.status(401).json({message: 'Неверный логин или пароль'})
         }
         const isPasswordValid = await bcrypt.compare(password, user.password);
         if (!isPasswordValid) {

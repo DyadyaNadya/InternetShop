@@ -76,3 +76,9 @@ header {
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
+
+/* Неон остаётся акцентом, а основной текст и интерактивные элементы легче различить. */
+.catalog-wrapper h1, .service-card h2 { text-shadow: 0 0 10px rgba(255,0,170,0.3); }
+.nav-link, .nav-link span { color: #ff83f8; }
+.search-bar { color: #fff; box-shadow: 0 0 8px rgba(255,0,170,0.3); }
+.search-bar::placeholder { color: #bcbcc8; }

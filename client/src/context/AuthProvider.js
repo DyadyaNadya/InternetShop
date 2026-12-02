@@ -6,10 +6,15 @@ export default function AuthProvider({children}){
     const [isAuth, setIsAuth] = useState(false)
     useEffect(()=>{
         const login = localStorage.getItem("login")
-        if (login){
+        if (login && localStorage.getItem('accessToken')){
             setUser({login})
             setIsAuth(true)
         }
+    }, [])
+    useEffect(() => {
+        const expireSession = () => { setUser(null); setIsAuth(false) }
+        window.addEventListener('auth-expired', expireSession)
+        return () => window.removeEventListener('auth-expired', expireSession)
     }, [])
 
 
