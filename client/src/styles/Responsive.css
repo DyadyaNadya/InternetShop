@@ -33,9 +33,6 @@ header {
     .shop_name { font-size: 3rem; }
     .header_button { font-size: 1.1rem; padding: 0.7rem 1rem; }
     .cart_img { height: 1.7rem; }
-    .promo { height: 520px; }
-    .promo_slogan { width: 90%; font-size: clamp(2.5rem, 6vw, 4.5rem); }
-    .promo_slogan span { font-size: clamp(5rem, 13vw, 10rem); }
     .nav-menu { height: auto; }
     .nav-link { min-height: 4.5rem; padding: 0.75rem; font-size: 1.2rem; text-align: center; }
     .catalog-wrapper h1 { font-size: clamp(2.25rem, 6vw, 4rem); }
@@ -57,9 +54,6 @@ header {
     .header_button { flex: 1; justify-content: center; min-width: 0; min-height: 44px; padding: 0.6rem; font-size: 0.9rem; gap: 0.4rem; }
     .cart_img { height: 1.3rem; }
 
-    .promo { height: 330px; }
-    .promo_slogan { left: 1rem; width: calc(100% - 2rem); font-size: clamp(1.7rem, 7vw, 2.5rem); line-height: 1.2; }
-    .promo_slogan span { margin: 0; font-size: clamp(4rem, 20vw, 6rem); letter-spacing: 2px; }
 
     .nav-menu { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .nav-menu li { min-width: 0; }

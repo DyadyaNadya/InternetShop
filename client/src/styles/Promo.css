@@ -252,3 +252,26 @@
         transform: translateY(-50%) translateX(0);
     }
 }
+
+/* Компактный первый экран: заголовок и действие остаются читаемыми на любой ширине. */
+.promo { height: clamp(400px, 55vw, 560px); }
+.promo_slogan { width: min(690px, 90%); font-size: inherit; }
+.promo_kicker { margin: 0 0 1rem; color: var(--main-color); font-size: 0.9rem; letter-spacing: 0.14em; text-transform: uppercase; }
+.promo_title { font-size: clamp(2.5rem, 4.8vw, 4.5rem); line-height: 1.08; }
+.promo_title span { margin: 0; font-size: 1.2em; letter-spacing: 0.02em; }
+.promo_description { margin: 1.25rem 0 0; color: rgba(255,255,255,0.85); font-size: clamp(1rem, 1.5vw, 1.25rem); font-weight: 400; line-height: 1.5; }
+.promo-btn { display: inline-flex; align-items: center; gap: 1rem; margin-top: 1.75rem; padding: 0.9rem 1.4rem; font-size: 1.1rem; font-weight: 700; text-decoration: none; }
+.promo-btn span { margin: 0; color: var(--main-color); font: inherit; letter-spacing: normal; text-shadow: none; animation: none; }
+.promo-btn:focus-visible { outline: 2px solid var(--main-color); outline-offset: 4px; }
+/* Отступ не даёт закреплённой шапке перекрыть заголовок каталога. */
+#catalog { scroll-margin-top: 7rem; }
+
+@media (max-width: 600px) {
+    .promo { height: auto; min-height: 380px; }
+    .promo_slogan { left: 1rem; width: calc(100% - 2rem); }
+    .promo_title { font-size: clamp(2rem, 8vw, 2.75rem); }
+    .promo_kicker { font-size: 0.75rem; }
+    .promo_description { margin-top: 0.75rem; }
+    .promo-btn { margin-top: 1.25rem; font-size: 1rem; }
+    #catalog { scroll-margin-top: 1rem; }
+}

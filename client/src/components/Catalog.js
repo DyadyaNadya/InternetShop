@@ -7,11 +7,17 @@ import {cars_data} from './car_data'
 import { useState, useEffect, useContext} from 'react'
 import { AuthContext } from '../context/AuthContext'
 import { fetchCars, fetchFavorites } from '../Api'
+import { useLocation } from 'react-router-dom'
 
 export default function Catalog(){
+    const { hash } = useLocation()
     const {user, isAuth} = useContext(AuthContext)
     const [cars, setCars] = useState([])
     const [favoriteCars, setFavoriteCars] = useState([])
+    // После загрузки карточек повторяем прокрутку: до неё страница может быть слишком короткой.
+    useEffect(() => {
+        if (hash === '#catalog') document.getElementById('catalog')?.scrollIntoView()
+    }, [hash, cars])
     useEffect(()=> {
         fetchCars().then(data => setCars(data))
         if (isAuth){
@@ -29,7 +35,7 @@ export default function Catalog(){
     const filteredCars = cars.filter(car => car.name.toLowerCase().includes(search.toLowerCase()))
 
     return(
-        <div className="catalog-wrapper">
+        <div className="catalog-wrapper" id="catalog">
             <h1>Наш каталог автомобилей</h1>
             <input
             className="search-bar"
