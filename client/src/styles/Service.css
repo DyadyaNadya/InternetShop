@@ -1,142 +1,39 @@
-.service-section{
-    width: 100%;
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-
-    padding: 4rem 0;
-}
-
-.service-title{
-    font-size: 3rem;
-
-    font-family: 'Exo';
-
-    color: var(--main-color);
-
-    text-shadow:
-        0 0 15px rgba(0,255,255,0.5);
-
-    margin-bottom: 4rem;
-}
-
-.service-container{
-    width: 90%;
-
-    display: grid;
-
-    grid-template-columns:
-        repeat(auto-fit, minmax(320px, 1fr));
-    /* display: flex;
-    flex-wrap: wrap; */
-    gap: 2rem;
-}
-
-.service-card{
-    /* width: 320px; */
-    padding: 2rem;
-
-    border-radius: 20px;
-
-    background:
-        linear-gradient(
-            145deg,
-            rgba(15,15,20,0.98),
-            rgba(28,28,40,0.96)
-        );
-
-    border: 1px solid rgba(255,0,170,0.25);
-
-    box-shadow:
-        0 0 15px rgba(255,0,170,0.15),
-        0 0 35px rgba(0,255,255,0.08);
-
-    transition:
-        transform 0.35s ease,
-        box-shadow 0.35s ease;
-}
-
-.service-card:hover{
-    transform:
-        translateY(-8px);
-
-    box-shadow:
-        0 0 20px rgba(255,0,170,0.25),
-        0 0 45px rgba(0,255,255,0.18);
-}
-
-.service-card h2{
-    color: var(--pink);
-
-    font-family: 'Exo';
-    text-shadow:
-        0 0 8px rgba(255,0,170,0.8),
-        0 0 18px rgba(255,0,170,0.4);
-
-    font-size: 2rem;
-
-    margin-bottom: 1.5rem;
-}
-
-.service-info p{
-    color: rgba(255,255,255,0.85);
-
-    font-family: 'Exo';
-
-    margin: 1rem 0;
-
-    line-height: 1.5;
-}
-
-.service-info span{
-    display: block;
-
-    color: var(--main-color);
-
-    margin-bottom: 0.3rem;
-}
-
-.service-btn{
-    width: 100%;
-
-    margin-top: 2rem;
-
-    padding: 1rem;
-
-    border: 1px solid rgba(255,0,170,0.3);
-
-    background:
-        linear-gradient(
-            135deg,
-            rgba(255,0,170,0.12),
-            rgba(0,255,255,0.12)
-        );
-
-    color: white;
-
-    font-size: 1.1rem;
-
-    font-family: 'Exo';
-
-    cursor: pointer;
-
-    transition:
-        0.3s ease;
-
-    box-shadow:
-        0 0 10px rgba(0,255,255,0.15);
-}
-
-.service-btn:hover{
-    background:
-        linear-gradient(
-            135deg,
-            rgba(255,0,170,0.25),
-            rgba(0,255,255,0.25)
-        );
-
-    box-shadow:
-        0 0 20px rgba(255,0,170,0.25),
-        0 0 35px rgba(0,255,255,0.2);
+/* Компактная вводная часть и единая ширина сетки сохраняют структуру на любом экране. */
+.service-section { width: min(1200px, calc(100% - 3rem)); margin: 3rem auto 5rem; color: #f5f5f8; font-family: 'Exo', sans-serif; }
+.service-intro { position: relative; display: flex; justify-content: space-between; gap: 2rem; overflow: hidden; padding: clamp(1.5rem, 4vw, 3rem); border: 1px solid rgba(255,0,210,.48); border-radius: 22px; background: radial-gradient(circle at 80% 20%, rgba(0,255,238,.16), transparent 42%), radial-gradient(circle at 5% 90%, rgba(255,0,200,.18), transparent 45%), linear-gradient(120deg, #170d1d, #0d1822); box-shadow: 0 0 22px rgba(255,0,190,.15), 0 0 38px rgba(0,255,238,.08); }
+.service-intro > div:first-child { position: relative; z-index: 1; max-width: 700px; }
+.service-back { display: inline-block; margin-bottom: 2.4rem; color: var(--main-color); text-decoration: none; }
+.service-back:hover { text-decoration: underline; }
+.service-eyebrow { margin: 0 0 .7rem; color: #8bece8; font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.service-title { margin: 0; color: #ff83f8; font-size: clamp(2.5rem, 5vw, 4.5rem); line-height: 1.05; text-shadow: 0 0 12px rgba(255,0,220,.55), 0 0 30px rgba(255,0,220,.22); }
+.service-lead { max-width: 34rem; margin: 1.2rem 0 0; color: #dedee8; font-size: 1.1rem; line-height: 1.6; }
+.service-intro-mark { align-self: flex-end; color: rgba(0,255,238,.23); text-shadow: 0 0 22px rgba(0,255,238,.22); font-size: clamp(6rem, 16vw, 12rem); font-weight: 800; line-height: .8; letter-spacing: -.08em; }
+.service-intro-mark span { color: rgba(255,0,170,.4); font-size: .35em; vertical-align: top; }
+.service-list-heading { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin: 3.5rem 0 1.4rem; }
+.service-list-heading h2 { margin: 0; color: var(--main-color); text-shadow: 0 0 14px rgba(0,255,238,.35); font-size: clamp(1.7rem, 3vw, 2.3rem); }
+.service-count { margin: 0; color: #c9c9d4; }
+.service-status { color: #e6e6ef; line-height: 1.5; }
+/* Карточки растягиваются по высоте; действие остаётся на одной линии в ряду. */
+.service-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1.25rem; }
+.service-card { display: flex; flex-direction: column; min-width: 0; padding: 1.6rem; border: 1px solid rgba(255,0,210,.36); border-radius: 18px; background: linear-gradient(145deg, rgba(47,15,52,.96), rgba(11,32,41,.98)); box-shadow: 0 0 14px rgba(255,0,200,.13), 0 0 24px rgba(0,255,238,.07); transition: border-color .2s, box-shadow .2s, transform .2s; }
+.service-card:hover { border-color: rgba(0,255,238,.7); box-shadow: 0 0 18px rgba(255,0,200,.2), 0 0 30px rgba(0,255,238,.18); transform: translateY(-4px); }
+.service-card-top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.service-card-label { color: #c2b9cb; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; }
+.service-symbol { display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid rgba(255,0,170,.35); border-radius: 50%; color: #ff91ed; }
+.service-card h3 { margin: .8rem 0 1.5rem; color: var(--main-color); text-shadow: 0 0 10px rgba(0,255,238,.38); font-size: 1.75rem; line-height: 1.2; overflow-wrap: anywhere; }
+.service-info { display: grid; gap: 1rem; margin: 0 0 1.8rem; }
+.service-info dt { margin-bottom: .25rem; color: #ffb1f3; font-size: .85rem; }
+.service-info dd { margin: 0; color: #f1f1f5; line-height: 1.45; overflow-wrap: anywhere; }
+/* Розовый и голубой выделяют действия, а основной текст остаётся контрастным. */
+.service-btn { display: flex; justify-content: space-between; align-items: center; gap: .75rem; margin-top: auto; padding: .9rem 1rem; border: 1px solid rgba(255,0,210,.5); border-radius: 10px; background: linear-gradient(110deg, rgba(255,0,190,.2), rgba(0,255,238,.16)); color: #fff; font-weight: 700; text-decoration: none; box-shadow: 0 0 12px rgba(255,0,190,.1); }
+.service-btn:hover { border-color: var(--main-color); background: linear-gradient(110deg, rgba(255,0,190,.3), rgba(0,255,238,.25)); box-shadow: 0 0 16px rgba(0,255,238,.2); }
+.service-btn:focus-visible, .service-back:focus-visible { outline: 3px solid white; outline-offset: 3px; }
+@media (max-width: 600px) {
+    .service-section { width: calc(100% - 2rem); margin: 2rem auto 3rem; }
+    .service-intro { padding: 1.5rem; }
+    .service-back { margin-bottom: 2rem; }
+    .service-intro-mark { position: absolute; right: 1rem; bottom: 1rem; font-size: 6rem; opacity: .5; }
+    .service-list-heading { align-items: start; margin-top: 2.5rem; }
+    .service-count { padding-top: .2rem; font-size: .85rem; }
+    .service-container { grid-template-columns: minmax(0, 1fr); }
 }

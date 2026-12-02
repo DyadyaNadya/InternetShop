@@ -61,10 +61,6 @@ header {
     .description h2 { font-size: 1.6rem; }
 
 
-    .service-section { padding: 2rem 0; }
-    .service-title { margin: 0 0 2rem; font-size: 2.5rem; }
-    .service-container { width: calc(100% - 2rem); grid-template-columns: minmax(0, 1fr); gap: 1rem; }
-    .service-card { min-width: 0; padding: 1.5rem; overflow-wrap: anywhere; }
     .blank_info { margin: 2rem 1rem; font-size: 2rem; overflow-wrap: anywhere; }
 }
 
