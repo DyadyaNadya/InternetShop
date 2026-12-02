@@ -1,16 +1,12 @@
 import '../styles/Card.css'
 import { Link } from 'react-router-dom'
-import pink_heart from '../styles/images/heart.png'
-import { useContext, useEffect, useState } from 'react'
+import { useContext } from 'react'
 import axios from 'axios'
 import { AuthContext } from '../context/AuthContext'
-import Modal from './Modal';
 
 
-export default function Card({car, favoriteIds, favoriteCars, setFavoriteCars}){
-    const {user, isAuth} = useContext(AuthContext)
-    const [modalWindow, setModalWindow] = useState(null)
-    const [isOpen, setIsOpen] = useState(false)
+export default function Card({car, favoriteIds, setFavoriteCars}){
+    const {isAuth} = useContext(AuthContext)
     const isFavorite = favoriteIds.has(car.id)
     console.log(isFavorite)
 
@@ -72,16 +68,19 @@ export default function Card({car, favoriteIds, favoriteCars, setFavoriteCars}){
 
     return(
             <div className="car-card">
-                <img src={`http://localhost:5010/${car.image}`} alt="car" className='card-img' />
-                <button className='favorite_button' onClick={handleFavorite}><div className= {`favorite_icon ${isFavorite ? 'is_active' : '' }`}></div></button>
+                <img src={`http://localhost:5010/${car.image}`} alt={car.name} className='card-img' />
+                <button className='favorite_button' onClick={handleFavorite} aria-label={`${isFavorite ? 'Убрать из избранного' : 'Добавить в избранное'}: ${car.name}`} aria-pressed={isFavorite}><div className= {`favorite_icon ${isFavorite ? 'is_active' : '' }`}></div></button>
                     <section className ='description'>
                         <h2>{car.name}</h2>
                         <p>{car.description}</p>
+                        {/* Характеристики берём из данных автомобиля; отсутствие значения не ломает карточку. */}
+                        <dl className='card-specs'>
+                            <div><dt>Мощность</dt><dd>{car.specs?.engine_power || 'Не указана'}</dd></div>
+                            <div><dt>Коробка передач</dt><dd>{car.specs?.transmission || 'Не указана'}</dd></div>
+                        </dl>
                     </section>
                     <div className ='btn-section'>
-                        <Link to={`car/${car.id}`}><button>Подробнее</button></Link>
-                        {/* <button onClick={() => {setIsOpen(true); setModalWindow('purchase')}}>Приобрести</button>
-                        <Modal Open={isOpen} Close={() => setIsOpen(false)} modalType={modalWindow} setModalType={setModalWindow}/> */}
+                        <Link to={`car/${car.id}`}>Подробнее</Link>
                     </div>
             </div>
     )

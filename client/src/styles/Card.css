@@ -1,8 +1,9 @@
 .car-card{
     position: relative;
 
-    width: 350px;
-    height: 540px;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
 
     display: flex;
     flex-direction: column;
@@ -77,7 +78,9 @@
     position: relative;
 
     width: 100%;
-    height: 52%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    flex-shrink: 0;
 
     object-fit: cover;
 
@@ -157,6 +160,18 @@
     font-family: 'Exo';
 }
 
+/* Описание растягивается, поэтому характеристики и ссылки выровнены в ряду. */
+.card-specs{
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin: auto 0 0;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(255,255,255,0.12);
+}
+.card-specs dt { color: rgba(255,255,255,0.6); font-size: 0.85rem; }
+.card-specs dd { margin: 0.35rem 0 0; color: white; font-size: 1rem; line-height: 1.35; overflow-wrap: anywhere; }
+
 /* BUTTON AREA */
 
 .btn-section{
@@ -168,10 +183,13 @@
 
 /* BUTTON */
 
-.btn-section button{
+.btn-section a{
     position: relative;
 
-    width: 360px;
+    display: block;
+    width: 100%;
+    text-align: center;
+    text-decoration: none;
 
     padding: 1rem;
 
@@ -202,7 +220,7 @@
 
 /* animated glow */
 
-.btn-section button::before{
+.btn-section a::before{
     content: "";
 
     position: absolute;
@@ -228,7 +246,7 @@
     opacity: 0;
 }
 
-.btn-section button:hover{
+.btn-section a:hover{
     /* transform: translateY(-3px); */
 
     border: 1px solid rgba(0,255,255,0.4);
@@ -245,12 +263,12 @@
         0 0 35px rgba(0,255,255,0.18);
 }
 
-.btn-section button:hover::before{
+.btn-section a:hover::before{
     left: 120%;
     opacity: 1;
 }
 
-.btn-section button:active{
+.btn-section a:active{
     transform: scale(0.97);
 }
 

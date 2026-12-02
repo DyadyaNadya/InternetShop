@@ -37,13 +37,6 @@ header {
     .nav-link { min-height: 4.5rem; padding: 0.75rem; font-size: 1.2rem; text-align: center; }
     .catalog-wrapper h1 { font-size: clamp(2.25rem, 6vw, 4rem); }
 
-    .car-showcase { flex-direction: column; gap: 1.5rem; }
-    .car-img { display: block; width: 100%; max-width: 710px; margin: 0 auto; }
-    .car-description { margin: 0; padding: 1.5rem; }
-    .car-description h1 { margin-top: 0; }
-    .car-specs { width: 90%; margin-top: 2rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
-    .technic-section { min-width: 0; text-align: center; overflow-wrap: anywhere; }
-    .technic-section img { width: min(120px, 100%); }
 }
 
 /* Телефон: кнопки, карточки и навигация занимают доступную ширину. */
@@ -64,17 +57,9 @@ header {
     .catalog-wrapper h1 { margin: 0 0 1.5rem; font-size: clamp(2rem, 8vw, 2.75rem); line-height: 1.15; }
     .search-bar { width: 100%; min-width: 0; }
     .catalog { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; margin: 1.5rem 0; }
-    .car-card { width: 100%; height: auto; min-height: 480px; }
-    .card-img { height: 240px; }
-    .btn-section a, .btn-section button { width: 100%; }
+    .car-card { min-height: 0; }
     .description h2 { font-size: 1.6rem; }
 
-    .car-section { margin: 2rem 0; }
-    .car-description { font-size: 1.1rem; }
-    .car-description h1 { font-size: 2rem; }
-    .car-specs { font-size: 1rem; }
-    .technic-section img { width: min(80px, 100%); }
-    .buy-btn { padding: 0.8rem; font-size: 1.1rem; }
 
     .service-section { padding: 2rem 0; }
     .service-title { margin: 0 0 2rem; font-size: 2.5rem; }
@@ -85,7 +70,6 @@ header {
 
 @media (max-width: 340px) {
     .header_button { font-size: 0.8rem; }
-    .car-specs { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* Учитываем системное предпочтение пользователей к уменьшению анимации. */

@@ -1,132 +1,54 @@
-.car-section{
-    width: 100%;
-    display: flex;
-    margin: 5rem 0;
-    align-items: center;
-    flex-direction: column;
+/* Ограничиваем ширину страницы и выравниваем изображение с блоком информации. */
+.car-section, .car-state {
+    width: min(1200px, calc(100% - 3rem));
+    margin: 3rem auto 5rem;
+    font-family: 'Exo', sans-serif;
+    color: #f4f4f8;
 }
-
-.car-img{
-    width: 710px;
-    margin: 5rem 1rem 5rem ;
-    border: 1px solid var(--pink);
-    border-radius: 5px;
-    box-shadow: 2px 2px 15px var(--main-color);
+.car-back, .car-state a { display: inline-block; color: var(--main-color); text-decoration: none; margin-bottom: 1.5rem; }
+.car-back:hover, .car-state a:hover { text-decoration: underline; }
+.car-showcase { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 1.5rem; }
+.car-image-frame, .car-description, .technic-section {
+    min-width: 0;
+    border: 1px solid rgba(255,0,170,0.28);
+    border-radius: 20px;
+    background: linear-gradient(145deg, rgba(17,17,25,0.98), rgba(27,27,40,0.96));
+    box-shadow: 0 0 20px rgba(0,255,255,0.08);
 }
+.car-image-frame { display: flex; align-items: center; overflow: hidden; min-height: 340px; }
+.car-img { display: block; width: 100%; height: 100%; max-height: 500px; object-fit: contain; }
+.car-description { display: flex; flex-direction: column; padding: clamp(1.5rem, 3vw, 2.5rem); }
+.car-eyebrow { margin: 0 0 0.75rem; color: var(--main-color); text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.8rem; }
+.car-description h1 { margin: 0; color: white; font-size: clamp(2rem, 3.5vw, 3.5rem); line-height: 1.1; overflow-wrap: anywhere; }
+.car-description-text { color: rgba(255,255,255,0.78); font-size: 1.1rem; line-height: 1.6; margin: 1.25rem 0 2rem; }
+.car-price { display: flex; flex-direction: column; gap: 0.4rem; margin-top: auto; padding-top: 1.25rem; border-top: 1px solid rgba(255,255,255,0.12); }
+.car-price span, .technic-section dt { color: rgba(255,255,255,0.6); font-size: 0.9rem; }
+.car-price strong { color: var(--main-color); font-size: clamp(1.4rem, 2vw, 1.8rem); overflow-wrap: anywhere; }
+.buy-btn { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.5rem; padding: 1rem 1.25rem; border: 1px solid rgba(255,0,170,0.55); border-radius: 10px; background: linear-gradient(135deg, rgba(255,0,170,0.2), rgba(0,255,255,0.12)); color: white; font-size: 1.1rem; font-weight: 700; text-decoration: none; transition: border-color .2s, box-shadow .2s; }
+.buy-btn:hover, .buy-btn:focus-visible { border-color: var(--main-color); box-shadow: 0 0 18px rgba(0,255,255,0.2); }
+.buy-btn:focus-visible, .car-back:focus-visible { outline: 2px solid var(--main-color); outline-offset: 4px; }
+.car-details { margin-top: 3rem; }
+.car-details h2 { margin: 0 0 1.25rem; font-size: 1.8rem; color: white; }
+/* Одинаковые блоки сохраняют читаемость характеристик при разной длине значений. */
+.car-specs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.technic-section { padding: 1.35rem; }
+.technic-heading { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.3rem; }
+.technic-heading img { width: 36px; height: 36px; object-fit: contain; }
+.technic-heading h3 { margin: 0; color: var(--main-color); font-size: 1.1rem; }
+.technic-section dl { display: grid; gap: 1rem; margin: 0; }
+.technic-section dt { margin-bottom: 0.3rem; }
+.technic-section dd { margin: 0; color: white; font-size: 1rem; line-height: 1.4; overflow-wrap: anywhere; }
+.car-state { min-height: 12rem; font-size: 1.25rem; }
 
-.car-showcase{
-    display: flex;
-    align-items: stretch;
-    width: 90%;
-    
+@media (max-width: 850px) {
+    .car-showcase { grid-template-columns: minmax(0, 1fr); }
+    .car-image-frame { min-height: 0; }
+    .car-img { max-height: 420px; }
+    .car-specs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-
-.car-description{
-    font-family: 'Exo';
-    font-size: 1.7rem;
-    border: 1px solid var(--pink);
-    border-radius: 5px;
-    /* height: 400px; */
-    margin: 5rem 0;
-    padding: 0 2rem;
-    color: var(--main-color);
-    box-shadow: 2px 2px 15px var(--main-color);
-    display: flex;
-    flex-direction: column;
-    
-}
-
-.description h1{
-    margin-bottom: 1rem;
-}
-
-.car-specs{
-    color: var(--pink);
-    border: 1px solid var(--pink);
-    border-radius: 5px;
-    width: 86%;
-    padding: 1rem;
-    font-size: 1.3rem;
-    display: flex;
-    justify-content: space-around;
-    font-family: 'Exo';
-    box-shadow: 2px 2px 15px var(--main-color);
-
-}
-
-.technic-section{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-.technic-section p{
-    margin: 0.5rem 0;
-}
-
-.technic-section img{
-    width: 150px;
-}
-
-/* .engine-pic{
-    width: 120px;
-} */
-
-.buy-btn{
-    margin-top: 2rem;
-    width: 100%;
-
-    padding: 1rem 2rem;
-
-    border: 1px solid var(--pink);
-    border-radius: 8px;
-
-    background:
-        linear-gradient(
-            135deg,
-            rgba(255,0,170,0.15),
-            rgba(0,255,255,0.15)
-        );
-
-    color: var(--main-color);
-
-    font-size: 1.4rem;
-    font-family: 'Exo';
-
-    cursor: pointer;
-
-    transition:
-        transform 0.3s ease,
-        box-shadow 0.3s ease,
-        background 0.3s ease;
-
-    box-shadow:
-        0 0 10px var(--main-color);
-
-    backdrop-filter: blur(8px);
-}
-
-/* hover */
-
-.buy-btn:hover{
-    transform: translateY(-4px);
-
-    background:
-        linear-gradient(
-            135deg,
-            rgba(255,0,170,0.35),
-            rgba(0,255,255,0.35)
-        );
-
-    box-shadow:
-        0 0 20px rgba(0,255,255,0.4),
-        0 0 35px rgba(255,0,170,0.35);
-
-    color: white;
-}
-
-/* active */
-
-.buy-btn:active{
-    transform: scale(0.97);
+@media (max-width: 480px) {
+    .car-section, .car-state { width: calc(100% - 2rem); margin: 2rem auto 3rem; }
+    .car-description { padding: 1.5rem; }
+    .car-details { margin-top: 2rem; }
+    .car-specs { grid-template-columns: minmax(0, 1fr); }
 }
