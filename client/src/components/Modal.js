@@ -9,12 +9,24 @@ export default function Modal({Open, Close, modalType, setModalType}){
     const [email, setEmail] = useState('')
     const [login, setLogin] = useState('')
     const [password, setPassword] = useState('')
-    const {setUser, setIsAuth} = useContext(AuthContext)
+    const {isAuth, setUser, setIsAuth} = useContext(AuthContext)
     const [favoriteCars, setFavoriteCars] = useState([])
 
+    // Запрашиваем избранное только при открытии окна авторизованным пользователем.
     useEffect(() =>{
-        fetchFavorites().then(setFavoriteCars)
-    }, [])
+        if (!isAuth || !Open || modalType !== 'favorite') {
+            setFavoriteCars([])
+            return
+        }
+
+        // Не обновляем состояние, если окно закрыли до завершения запроса.
+        let active = true
+        fetchFavorites()
+            .then(cars => { if (active) setFavoriteCars(cars) })
+            .catch(error => { if (active) console.error('Ошибка загрузки избранного', error) })
+
+        return () => { active = false }
+    }, [isAuth, Open, modalType])
 
 
     const handleRegisterSubmit = (e) =>{

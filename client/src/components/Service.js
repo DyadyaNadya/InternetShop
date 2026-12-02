@@ -6,7 +6,7 @@ export default function Service() {
     const [services, setServices] = useState([])
     useEffect(()=> {
         fetchCenters().then(data => setServices(data))
-    })
+    }, [])
 //     const services = [
 //     {
 //         city: "Москва",
